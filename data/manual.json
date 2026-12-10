@@ -1,371 +1,1206 @@
 {
- "_note": "Ajouts manuels lus par scripts/build-dev.mjs. leagueChannels : chaînes ajoutées aux matchs d'une compétition TheSportsDB (id de ligue) quand le pays n'a rien. matchChannels : chaînes imposées pour un match (clé equipe-domicile|equipe-exterieur). matches : matchs absents de TheSportsDB, gardés de J-2 à J+7.",
- "leagueChannels": {
-  "4490": {
-   "FR": [
-    "L'Équipe Live Foot"
-   ]
+  "_note": "Ajouts manuels lus par scripts/build-dev.mjs. leagueChannels : chaînes ajoutées aux matchs d'une compétition TheSportsDB (id de ligue) quand le pays n'a rien. matchChannels : chaînes imposées pour un match (clé equipe-domicile|equipe-exterieur). matches : matchs absents de TheSportsDB, gardés de J-2 à J+7.",
+  "leagueChannels": {
+    "4481": {
+      "FR": [
+        "Canal+"
+      ],
+      "BE": [
+        "RTBF",
+        "VRT",
+        "Telenet",
+        "Be TV"
+      ],
+      "LU": [
+        "RTL",
+        "Be TV"
+      ],
+      "CH": [
+        "blue Sport",
+        "SRG SSR"
+      ],
+      "GB": [
+        "TNT Sports"
+      ],
+      "IE": [
+        "Premier Sports"
+      ],
+      "ES": [
+        "Movistar Plus+"
+      ],
+      "PT": [
+        "Sport TV",
+        "DAZN"
+      ],
+      "IT": [
+        "Sky Sport"
+      ],
+      "DE": [
+        "RTL",
+        "Sky"
+      ],
+      "AT": [
+        "Canal+",
+        "Sky Austria",
+        "ServusTV"
+      ],
+      "NL": [
+        "Ziggo Sport"
+      ],
+      "PL": [
+        "Polsat"
+      ],
+      "TR": [
+        "TRT"
+      ],
+      "DK": [
+        "Disney+"
+      ],
+      "SE": [
+        "Disney+"
+      ],
+      "NO": [
+        "Viaplay"
+      ],
+      "FI": [
+        "Viaplay"
+      ],
+      "IS": [
+        "Sýn",
+        "Viaplay"
+      ],
+      "GR": [
+        "Antenna TV",
+        "Magenta TV"
+      ],
+      "HU": [
+        "M4 Sport",
+        "RTL",
+        "Sport1"
+      ],
+      "CZ": [
+        "TV Nova",
+        "Sport 1",
+        "Canal+"
+      ],
+      "SK": [
+        "JOJ",
+        "Sport1"
+      ],
+      "HR": [
+        "Arena Sport"
+      ],
+      "BA": [
+        "Arena Sport"
+      ],
+      "RS": [
+        "Arena Sport",
+        "RTS"
+      ],
+      "ME": [
+        "Arena Sport"
+      ],
+      "MK": [
+        "Arena Sport"
+      ],
+      "SI": [
+        "Šport TV",
+        "Sportklub"
+      ],
+      "RO": [
+        "Digi Sport",
+        "Clever Media"
+      ],
+      "BG": [
+        "bTV",
+        "A1"
+      ],
+      "CY": [
+        "CyBC",
+        "CYTA"
+      ],
+      "MT": [
+        "PBS",
+        "Melita"
+      ],
+      "AL": [
+        "DigitAlb",
+        "RTSH"
+      ],
+      "XK": [
+        "RTK",
+        "Artmotion"
+      ],
+      "UA": [
+        "Megogo"
+      ],
+      "IL": [
+        "Charlton"
+      ],
+      "EE": [
+        "TV3"
+      ],
+      "LV": [
+        "TV3"
+      ],
+      "LT": [
+        "TV3"
+      ],
+      "KZ": [
+        "Qazsport",
+        "Qsport",
+        "Khabar"
+      ],
+      "GE": [
+        "Setanta",
+        "Silknet"
+      ],
+      "AM": [
+        "Fast Media"
+      ],
+      "AZ": [
+        "İctimai TV",
+        "TVNet",
+        "CBC Sport"
+      ],
+      "MD": [
+        "Setanta",
+        "Jurnal TV",
+        "WE Sport TV"
+      ],
+      "RU": [
+        "Okko"
+      ],
+      "BY": [
+        "Okko",
+        "CTV"
+      ],
+      "MENA": [
+        "beIN SPORTS MENA"
+      ],
+      "MA": [
+        "beIN SPORTS MENA"
+      ],
+      "DZ": [
+        "beIN SPORTS MENA"
+      ],
+      "TN": [
+        "beIN SPORTS MENA"
+      ],
+      "EG": [
+        "beIN SPORTS MENA"
+      ],
+      "QA": [
+        "beIN SPORTS MENA"
+      ],
+      "AE": [
+        "beIN SPORTS MENA"
+      ],
+      "SA": [
+        "beIN SPORTS MENA"
+      ],
+      "KW": [
+        "beIN SPORTS MENA"
+      ],
+      "OM": [
+        "beIN SPORTS MENA"
+      ],
+      "JO": [
+        "beIN SPORTS MENA"
+      ],
+      "LB": [
+        "beIN SPORTS MENA"
+      ],
+      "IQ": [
+        "beIN SPORTS MENA"
+      ],
+      "CM": [
+        "CRTV",
+        "SuperSport",
+        "New World TV"
+      ],
+      "NG": [
+        "SuperSport"
+      ],
+      "ZA": [
+        "SuperSport"
+      ],
+      "AFR": [
+        "SuperSport",
+        "New World TV"
+      ],
+      "SN": [
+        "SuperSport",
+        "New World TV"
+      ],
+      "CI": [
+        "SuperSport",
+        "New World TV"
+      ],
+      "GH": [
+        "SuperSport",
+        "New World TV"
+      ],
+      "KE": [
+        "SuperSport",
+        "New World TV"
+      ],
+      "TZ": [
+        "SuperSport",
+        "New World TV"
+      ],
+      "AO": [
+        "SuperSport",
+        "New World TV"
+      ],
+      "MZ": [
+        "SuperSport",
+        "New World TV"
+      ],
+      "NA": [
+        "SuperSport",
+        "New World TV"
+      ],
+      "CA": [
+        "DAZN",
+        "OneSoccer"
+      ],
+      "MX": [
+        "Claro",
+        "ESPN"
+      ],
+      "LATAM": [
+        "ESPN"
+      ],
+      "AR": [
+        "ESPN"
+      ],
+      "CL": [
+        "ESPN"
+      ],
+      "CO": [
+        "ESPN"
+      ],
+      "PE": [
+        "ESPN"
+      ],
+      "UY": [
+        "ESPN"
+      ],
+      "PY": [
+        "ESPN"
+      ],
+      "BO": [
+        "ESPN"
+      ],
+      "EC": [
+        "ESPN"
+      ],
+      "VE": [
+        "ESPN"
+      ],
+      "CR": [
+        "FOX",
+        "Claro"
+      ],
+      "HN": [
+        "FOX",
+        "Claro"
+      ],
+      "PA": [
+        "FOX",
+        "Claro"
+      ],
+      "GT": [
+        "FOX",
+        "Claro"
+      ],
+      "SV": [
+        "FOX",
+        "Claro"
+      ],
+      "NI": [
+        "FOX",
+        "Claro"
+      ],
+      "DO": [
+        "Televideo",
+        "Claro"
+      ],
+      "JM": [
+        "Flow Sports",
+        "Rush Sports"
+      ],
+      "AU": [
+        "Stan Sport"
+      ],
+      "NZ": [
+        "DAZN"
+      ],
+      "JP": [
+        "WOWOW"
+      ],
+      "KR": [
+        "SPOTV"
+      ],
+      "IN": [
+        "Sony"
+      ],
+      "LK": [
+        "Sony"
+      ],
+      "PK": [
+        "Sony",
+        "Tapmad"
+      ],
+      "BD": [
+        "Tapmad",
+        "Sony"
+      ],
+      "CN": [
+        "iQIYI"
+      ],
+      "TW": [
+        "ELTA"
+      ],
+      "HK": [
+        "beIN SPORTS"
+      ],
+      "SG": [
+        "beIN SPORTS"
+      ],
+      "MY": [
+        "beIN SPORTS"
+      ],
+      "TH": [
+        "beIN SPORTS"
+      ],
+      "PH": [
+        "beIN SPORTS"
+      ],
+      "ID": [
+        "beIN SPORTS",
+        "SCTV"
+      ],
+      "VN": [
+        "VTVcab",
+        "Viettel",
+        "MyTV"
+      ],
+      "MM": [
+        "Canal+"
+      ],
+      "UZ": [
+        "Quest Media",
+        "Z'Or TV"
+      ],
+      "TM": [
+        "Quest Media"
+      ],
+      "US": [
+        "Paramount+",
+        "DAZN",
+        "TUDN"
+      ],
+      "BR": [
+        "CazéTV"
+      ]
+    },
+    "4490": {
+      "FR": [
+        "L'Équipe Live Foot"
+      ]
+    },
+    "5071": {
+      "FR": [
+        "Canal+"
+      ],
+      "BE": [
+        "RTBF",
+        "VRT",
+        "Telenet",
+        "Be TV"
+      ],
+      "LU": [
+        "RTL",
+        "Be TV"
+      ],
+      "CH": [
+        "blue Sport",
+        "SRG SSR"
+      ],
+      "GB": [
+        "TNT Sports"
+      ],
+      "IE": [
+        "Premier Sports"
+      ],
+      "ES": [
+        "Movistar Plus+"
+      ],
+      "PT": [
+        "Sport TV",
+        "DAZN"
+      ],
+      "IT": [
+        "Sky Sport"
+      ],
+      "DE": [
+        "RTL",
+        "Sky"
+      ],
+      "AT": [
+        "Canal+",
+        "Sky Austria",
+        "ServusTV"
+      ],
+      "NL": [
+        "Ziggo Sport"
+      ],
+      "PL": [
+        "Polsat"
+      ],
+      "TR": [
+        "TRT"
+      ],
+      "DK": [
+        "Disney+"
+      ],
+      "SE": [
+        "Disney+"
+      ],
+      "NO": [
+        "Viaplay"
+      ],
+      "FI": [
+        "Viaplay"
+      ],
+      "IS": [
+        "Sýn",
+        "Viaplay"
+      ],
+      "GR": [
+        "Antenna TV",
+        "Magenta TV"
+      ],
+      "HU": [
+        "M4 Sport",
+        "RTL",
+        "Sport1"
+      ],
+      "CZ": [
+        "TV Nova",
+        "Sport 1",
+        "Canal+"
+      ],
+      "SK": [
+        "JOJ",
+        "Sport1"
+      ],
+      "HR": [
+        "Arena Sport"
+      ],
+      "BA": [
+        "Arena Sport"
+      ],
+      "RS": [
+        "Arena Sport",
+        "RTS"
+      ],
+      "ME": [
+        "Arena Sport"
+      ],
+      "MK": [
+        "Arena Sport"
+      ],
+      "SI": [
+        "Šport TV",
+        "Sportklub"
+      ],
+      "RO": [
+        "Digi Sport",
+        "Clever Media"
+      ],
+      "BG": [
+        "bTV",
+        "A1"
+      ],
+      "CY": [
+        "CyBC",
+        "CYTA"
+      ],
+      "MT": [
+        "PBS",
+        "Melita"
+      ],
+      "AL": [
+        "DigitAlb",
+        "RTSH"
+      ],
+      "XK": [
+        "RTK",
+        "Artmotion"
+      ],
+      "UA": [
+        "Megogo"
+      ],
+      "IL": [
+        "Charlton"
+      ],
+      "EE": [
+        "TV3"
+      ],
+      "LV": [
+        "TV3"
+      ],
+      "LT": [
+        "TV3"
+      ],
+      "KZ": [
+        "Qazsport",
+        "Qsport",
+        "Khabar"
+      ],
+      "GE": [
+        "Setanta",
+        "Silknet"
+      ],
+      "AM": [
+        "Fast Media"
+      ],
+      "AZ": [
+        "İctimai TV",
+        "TVNet",
+        "CBC Sport"
+      ],
+      "MD": [
+        "Setanta",
+        "Jurnal TV",
+        "WE Sport TV"
+      ],
+      "RU": [
+        "Okko"
+      ],
+      "BY": [
+        "Okko",
+        "CTV"
+      ],
+      "MENA": [
+        "beIN SPORTS MENA"
+      ],
+      "MA": [
+        "beIN SPORTS MENA"
+      ],
+      "DZ": [
+        "beIN SPORTS MENA"
+      ],
+      "TN": [
+        "beIN SPORTS MENA"
+      ],
+      "EG": [
+        "beIN SPORTS MENA"
+      ],
+      "QA": [
+        "beIN SPORTS MENA"
+      ],
+      "AE": [
+        "beIN SPORTS MENA"
+      ],
+      "SA": [
+        "beIN SPORTS MENA"
+      ],
+      "KW": [
+        "beIN SPORTS MENA"
+      ],
+      "OM": [
+        "beIN SPORTS MENA"
+      ],
+      "JO": [
+        "beIN SPORTS MENA"
+      ],
+      "LB": [
+        "beIN SPORTS MENA"
+      ],
+      "IQ": [
+        "beIN SPORTS MENA"
+      ],
+      "CM": [
+        "CRTV",
+        "SuperSport",
+        "New World TV"
+      ],
+      "NG": [
+        "SuperSport"
+      ],
+      "ZA": [
+        "SuperSport"
+      ],
+      "AFR": [
+        "SuperSport",
+        "New World TV"
+      ],
+      "SN": [
+        "SuperSport",
+        "New World TV"
+      ],
+      "CI": [
+        "SuperSport",
+        "New World TV"
+      ],
+      "GH": [
+        "SuperSport",
+        "New World TV"
+      ],
+      "KE": [
+        "SuperSport",
+        "New World TV"
+      ],
+      "TZ": [
+        "SuperSport",
+        "New World TV"
+      ],
+      "AO": [
+        "SuperSport",
+        "New World TV"
+      ],
+      "MZ": [
+        "SuperSport",
+        "New World TV"
+      ],
+      "NA": [
+        "SuperSport",
+        "New World TV"
+      ],
+      "CA": [
+        "DAZN",
+        "OneSoccer"
+      ],
+      "MX": [
+        "Claro",
+        "ESPN"
+      ],
+      "LATAM": [
+        "ESPN"
+      ],
+      "AR": [
+        "ESPN"
+      ],
+      "CL": [
+        "ESPN"
+      ],
+      "CO": [
+        "ESPN"
+      ],
+      "PE": [
+        "ESPN"
+      ],
+      "UY": [
+        "ESPN"
+      ],
+      "PY": [
+        "ESPN"
+      ],
+      "BO": [
+        "ESPN"
+      ],
+      "EC": [
+        "ESPN"
+      ],
+      "VE": [
+        "ESPN"
+      ],
+      "CR": [
+        "FOX",
+        "Claro"
+      ],
+      "HN": [
+        "FOX",
+        "Claro"
+      ],
+      "PA": [
+        "FOX",
+        "Claro"
+      ],
+      "GT": [
+        "FOX",
+        "Claro"
+      ],
+      "SV": [
+        "FOX",
+        "Claro"
+      ],
+      "NI": [
+        "FOX",
+        "Claro"
+      ],
+      "DO": [
+        "Televideo",
+        "Claro"
+      ],
+      "JM": [
+        "Flow Sports",
+        "Rush Sports"
+      ],
+      "AU": [
+        "Stan Sport"
+      ],
+      "NZ": [
+        "DAZN"
+      ],
+      "JP": [
+        "WOWOW"
+      ],
+      "KR": [
+        "SPOTV"
+      ],
+      "IN": [
+        "Sony"
+      ],
+      "LK": [
+        "Sony"
+      ],
+      "PK": [
+        "Sony",
+        "Tapmad"
+      ],
+      "BD": [
+        "Tapmad",
+        "Sony"
+      ],
+      "CN": [
+        "iQIYI"
+      ],
+      "TW": [
+        "ELTA"
+      ],
+      "HK": [
+        "beIN SPORTS"
+      ],
+      "SG": [
+        "beIN SPORTS"
+      ],
+      "MY": [
+        "beIN SPORTS"
+      ],
+      "TH": [
+        "beIN SPORTS"
+      ],
+      "PH": [
+        "beIN SPORTS"
+      ],
+      "ID": [
+        "beIN SPORTS",
+        "SCTV"
+      ],
+      "VN": [
+        "VTVcab",
+        "Viettel",
+        "MyTV"
+      ],
+      "MM": [
+        "Canal+"
+      ],
+      "UZ": [
+        "Quest Media",
+        "Z'Or TV"
+      ],
+      "TM": [
+        "Quest Media"
+      ],
+      "US": [
+        "Paramount+",
+        "TUDN"
+      ],
+      "BR": [
+        "CazéTV",
+        "CNN Esportes"
+      ]
+    }
+  },
+  "matchChannels": {
+    "turkey|belgium": {
+      "FR": [
+        "L'Équipe"
+      ]
+    },
+    "england|croatia": {
+      "FR": [
+        "L'Équipe"
+      ]
+    },
+    "czech-republic|spain": {
+      "FR": [
+        "L'Équipe"
+      ]
+    },
+    "netherlands|greece": {
+      "FR": [
+        "L'Équipe"
+      ]
+    },
+    "serbia|germany": {
+      "FR": [
+        "L'Équipe"
+      ]
+    },
+    "norway|wales": {
+      "FR": [
+        "L'Équipe"
+      ]
+    },
+    "portugal|denmark": {
+      "FR": [
+        "L'Équipe"
+      ]
+    },
+    "belgium|italy": {
+      "FR": [
+        "L'Équipe"
+      ]
+    },
+    "spain|england": {
+      "FR": [
+        "L'Équipe"
+      ]
+    },
+    "germany|netherlands": {
+      "FR": [
+        "L'Équipe"
+      ]
+    },
+    "wales|portugal": {
+      "FR": [
+        "L'Équipe"
+      ]
+    }
+  },
+  "competitions": {
+    "CAN27Q": {
+      "name": "CAN 2027 – Qualifications",
+      "area": "Afrique",
+      "areaEn": "Africa",
+      "flag": ""
+    }
+  },
+  "matches": [
+    {
+      "id": 990001,
+      "utc": "2026-11-12T16:00:00Z",
+      "comp": "CAN27Q",
+      "home": "DR Congo",
+      "away": "Sierra Leone",
+      "channels": {
+        "FR": [
+          "beIN Sports 1"
+        ]
+      }
+    },
+    {
+      "id": 990002,
+      "utc": "2026-11-12T19:00:00Z",
+      "comp": "CAN27Q",
+      "home": "Ivory Coast",
+      "away": "Gambia",
+      "channels": {
+        "FR": [
+          "beIN Sports 1"
+        ],
+        "CI": [
+          "RTI 1"
+        ]
+      }
+    },
+    {
+      "id": 990003,
+      "utc": "2026-11-12T19:00:00Z",
+      "comp": "CAN27Q",
+      "home": "Cameroon",
+      "away": "Namibia",
+      "channels": {
+        "FR": [
+          "beIN Sports 5"
+        ],
+        "CM": [
+          "CRTV"
+        ]
+      }
+    },
+    {
+      "id": 990004,
+      "utc": "2026-11-12T19:00:00Z",
+      "comp": "CAN27Q",
+      "home": "Senegal",
+      "away": "Sudan",
+      "channels": {
+        "FR": [
+          "beIN Sports 4"
+        ],
+        "SN": [
+          "RTS 1"
+        ]
+      }
+    },
+    {
+      "id": 990005,
+      "utc": "2026-11-13T13:00:00Z",
+      "comp": "CAN27Q",
+      "home": "Comoros",
+      "away": "Congo",
+      "channels": {
+        "FR": [
+          "beIN Sports 1"
+        ]
+      }
+    },
+    {
+      "id": 990006,
+      "utc": "2026-11-13T16:00:00Z",
+      "comp": "CAN27Q",
+      "home": "Tunisia",
+      "away": "Libya",
+      "channels": {
+        "FR": [
+          "beIN Sports 1"
+        ],
+        "TN": [
+          "El Watania 1"
+        ],
+        "MENA": [
+          "beIN Sports"
+        ]
+      }
+    },
+    {
+      "id": 990007,
+      "utc": "2026-11-13T16:00:00Z",
+      "comp": "CAN27Q",
+      "home": "Nigeria",
+      "away": "Tanzania",
+      "channels": {
+        "FR": [
+          "beIN Sports 2"
+        ]
+      }
+    },
+    {
+      "id": 990008,
+      "utc": "2026-11-13T19:00:00Z",
+      "comp": "CAN27Q",
+      "home": "Mali",
+      "away": "Rwanda",
+      "channels": {
+        "FR": [
+          "beIN Sports 5"
+        ]
+      }
+    },
+    {
+      "id": 990009,
+      "utc": "2026-11-13T19:00:00Z",
+      "comp": "CAN27Q",
+      "home": "Egypt",
+      "away": "Malawi",
+      "channels": {
+        "FR": [
+          "beIN Sports 6"
+        ],
+        "MENA": [
+          "beIN Sports"
+        ]
+      }
+    },
+    {
+      "id": 990010,
+      "utc": "2026-11-13T20:00:00Z",
+      "comp": "CAN27Q",
+      "home": "Morocco",
+      "away": "Niger",
+      "channels": {
+        "FR": [
+          "beIN Sports 1"
+        ],
+        "MA": [
+          "Arryadia"
+        ],
+        "MENA": [
+          "beIN Sports"
+        ]
+      }
+    },
+    {
+      "id": 990011,
+      "utc": "2026-11-14T19:00:00Z",
+      "comp": "CAN27Q",
+      "home": "Algeria",
+      "away": "Togo",
+      "channels": {
+        "FR": [
+          "beIN Sports 1"
+        ],
+        "DZ": [
+          "EPTV"
+        ],
+        "MENA": [
+          "beIN Sports"
+        ]
+      }
+    },
+    {
+      "id": 990012,
+      "utc": "2026-11-17T13:00:00Z",
+      "comp": "CAN27Q",
+      "home": "Tanzania",
+      "away": "Nigeria",
+      "channels": {
+        "FR": [
+          "beIN Sports 4"
+        ]
+      }
+    },
+    {
+      "id": 990013,
+      "utc": "2026-11-17T13:00:00Z",
+      "comp": "CAN27Q",
+      "home": "Malawi",
+      "away": "Egypt",
+      "channels": {
+        "FR": [
+          "beIN Sports 1"
+        ],
+        "MENA": [
+          "beIN Sports"
+        ]
+      }
+    },
+    {
+      "id": 990014,
+      "utc": "2026-11-17T16:00:00Z",
+      "comp": "CAN27Q",
+      "home": "Sierra Leone",
+      "away": "DR Congo",
+      "channels": {
+        "FR": [
+          "beIN Sports 5"
+        ]
+      }
+    },
+    {
+      "id": 990015,
+      "utc": "2026-11-17T16:00:00Z",
+      "comp": "CAN27Q",
+      "home": "Gambia",
+      "away": "Ivory Coast",
+      "channels": {
+        "FR": [
+          "beIN Sports 4"
+        ],
+        "CI": [
+          "RTI 1"
+        ]
+      }
+    },
+    {
+      "id": 990016,
+      "utc": "2026-11-17T16:00:00Z",
+      "comp": "CAN27Q",
+      "home": "Libya",
+      "away": "Tunisia",
+      "channels": {
+        "FR": [
+          "beIN Sports 2"
+        ],
+        "TN": [
+          "El Watania 1"
+        ],
+        "MENA": [
+          "beIN Sports"
+        ]
+      }
+    },
+    {
+      "id": 990017,
+      "utc": "2026-11-17T16:00:00Z",
+      "comp": "CAN27Q",
+      "home": "Togo",
+      "away": "Algeria",
+      "channels": {
+        "FR": [
+          "beIN Sports 1"
+        ],
+        "DZ": [
+          "EPTV"
+        ],
+        "MENA": [
+          "beIN Sports"
+        ]
+      }
+    },
+    {
+      "id": 990018,
+      "utc": "2026-11-17T19:00:00Z",
+      "comp": "CAN27Q",
+      "home": "Rwanda",
+      "away": "Mali",
+      "channels": {
+        "FR": [
+          "beIN Sports 5"
+        ]
+      }
+    },
+    {
+      "id": 990019,
+      "utc": "2026-11-17T19:00:00Z",
+      "comp": "CAN27Q",
+      "home": "Congo",
+      "away": "Comoros",
+      "channels": {
+        "FR": [
+          "beIN Sports 4"
+        ]
+      }
+    },
+    {
+      "id": 990020,
+      "utc": "2026-11-17T20:00:00Z",
+      "comp": "CAN27Q",
+      "home": "Niger",
+      "away": "Morocco",
+      "channels": {
+        "FR": [
+          "beIN Sports 1"
+        ],
+        "MA": [
+          "Arryadia"
+        ],
+        "MENA": [
+          "beIN Sports"
+        ]
+      }
+    }
+  ],
+  "leagueChannelsChanges": [
+    {
+      "league": "4481",
+      "from": "2027-01-18T00:00:00Z",
+      "channels": {
+        "FR": [
+          "beIN SPORTS"
+        ]
+      },
+      "note": "beIN SPORTS diffuseur exclusif en France à partir de la 7e journée (21 janv. 2027)"
+    },
+    {
+      "league": "5071",
+      "from": "2027-01-18T00:00:00Z",
+      "channels": {
+        "FR": [
+          "beIN SPORTS"
+        ]
+      },
+      "note": "idem Ligue Conférence"
+    }
+  ],
+  "_sources": {
+    "4481-5071": "uefa.com « Where to watch the Europa League / Conference League » 2026/27 ; accord Canal+/beIN SPORTS du 1er déc. 2026"
   }
- },
- "matchChannels": {
-  "turkey|belgium": {
-   "FR": [
-    "L'Équipe"
-   ]
-  },
-  "england|croatia": {
-   "FR": [
-    "L'Équipe"
-   ]
-  },
-  "czech-republic|spain": {
-   "FR": [
-    "L'Équipe"
-   ]
-  },
-  "netherlands|greece": {
-   "FR": [
-    "L'Équipe"
-   ]
-  },
-  "serbia|germany": {
-   "FR": [
-    "L'Équipe"
-   ]
-  },
-  "norway|wales": {
-   "FR": [
-    "L'Équipe"
-   ]
-  },
-  "portugal|denmark": {
-   "FR": [
-    "L'Équipe"
-   ]
-  },
-  "belgium|italy": {
-   "FR": [
-    "L'Équipe"
-   ]
-  },
-  "spain|england": {
-   "FR": [
-    "L'Équipe"
-   ]
-  },
-  "germany|netherlands": {
-   "FR": [
-    "L'Équipe"
-   ]
-  },
-  "wales|portugal": {
-   "FR": [
-    "L'Équipe"
-   ]
-  }
- },
- "competitions": {
-  "CAN27Q": {
-   "name": "CAN 2027 – Qualifications",
-   "area": "Afrique",
-   "areaEn": "Africa",
-   "flag": ""
-  }
- },
- "matches": [
-  {
-   "id": 990001,
-   "utc": "2026-11-12T16:00:00Z",
-   "comp": "CAN27Q",
-   "home": "DR Congo",
-   "away": "Sierra Leone",
-   "channels": {
-    "FR": [
-     "beIN Sports 1"
-    ]
-   }
-  },
-  {
-   "id": 990002,
-   "utc": "2026-11-12T19:00:00Z",
-   "comp": "CAN27Q",
-   "home": "Ivory Coast",
-   "away": "Gambia",
-   "channels": {
-    "FR": [
-     "beIN Sports 1"
-    ],
-    "CI": [
-     "RTI 1"
-    ]
-   }
-  },
-  {
-   "id": 990003,
-   "utc": "2026-11-12T19:00:00Z",
-   "comp": "CAN27Q",
-   "home": "Cameroon",
-   "away": "Namibia",
-   "channels": {
-    "FR": [
-     "beIN Sports 5"
-    ],
-    "CM": [
-     "CRTV"
-    ]
-   }
-  },
-  {
-   "id": 990004,
-   "utc": "2026-11-12T19:00:00Z",
-   "comp": "CAN27Q",
-   "home": "Senegal",
-   "away": "Sudan",
-   "channels": {
-    "FR": [
-     "beIN Sports 4"
-    ],
-    "SN": [
-     "RTS 1"
-    ]
-   }
-  },
-  {
-   "id": 990005,
-   "utc": "2026-11-13T13:00:00Z",
-   "comp": "CAN27Q",
-   "home": "Comoros",
-   "away": "Congo",
-   "channels": {
-    "FR": [
-     "beIN Sports 1"
-    ]
-   }
-  },
-  {
-   "id": 990006,
-   "utc": "2026-11-13T16:00:00Z",
-   "comp": "CAN27Q",
-   "home": "Tunisia",
-   "away": "Libya",
-   "channels": {
-    "FR": [
-     "beIN Sports 1"
-    ],
-    "TN": [
-     "El Watania 1"
-    ],
-    "MENA": [
-     "beIN Sports"
-    ]
-   }
-  },
-  {
-   "id": 990007,
-   "utc": "2026-11-13T16:00:00Z",
-   "comp": "CAN27Q",
-   "home": "Nigeria",
-   "away": "Tanzania",
-   "channels": {
-    "FR": [
-     "beIN Sports 2"
-    ]
-   }
-  },
-  {
-   "id": 990008,
-   "utc": "2026-11-13T19:00:00Z",
-   "comp": "CAN27Q",
-   "home": "Mali",
-   "away": "Rwanda",
-   "channels": {
-    "FR": [
-     "beIN Sports 5"
-    ]
-   }
-  },
-  {
-   "id": 990009,
-   "utc": "2026-11-13T19:00:00Z",
-   "comp": "CAN27Q",
-   "home": "Egypt",
-   "away": "Malawi",
-   "channels": {
-    "FR": [
-     "beIN Sports 6"
-    ],
-    "MENA": [
-     "beIN Sports"
-    ]
-   }
-  },
-  {
-   "id": 990010,
-   "utc": "2026-11-13T20:00:00Z",
-   "comp": "CAN27Q",
-   "home": "Morocco",
-   "away": "Niger",
-   "channels": {
-    "FR": [
-     "beIN Sports 1"
-    ],
-    "MA": [
-     "Arryadia"
-    ],
-    "MENA": [
-     "beIN Sports"
-    ]
-   }
-  },
-  {
-   "id": 990011,
-   "utc": "2026-11-14T19:00:00Z",
-   "comp": "CAN27Q",
-   "home": "Algeria",
-   "away": "Togo",
-   "channels": {
-    "FR": [
-     "beIN Sports 1"
-    ],
-    "DZ": [
-     "EPTV"
-    ],
-    "MENA": [
-     "beIN Sports"
-    ]
-   }
-  },
-  {
-   "id": 990012,
-   "utc": "2026-11-17T13:00:00Z",
-   "comp": "CAN27Q",
-   "home": "Tanzania",
-   "away": "Nigeria",
-   "channels": {
-    "FR": [
-     "beIN Sports 4"
-    ]
-   }
-  },
-  {
-   "id": 990013,
-   "utc": "2026-11-17T13:00:00Z",
-   "comp": "CAN27Q",
-   "home": "Malawi",
-   "away": "Egypt",
-   "channels": {
-    "FR": [
-     "beIN Sports 1"
-    ],
-    "MENA": [
-     "beIN Sports"
-    ]
-   }
-  },
-  {
-   "id": 990014,
-   "utc": "2026-11-17T16:00:00Z",
-   "comp": "CAN27Q",
-   "home": "Sierra Leone",
-   "away": "DR Congo",
-   "channels": {
-    "FR": [
-     "beIN Sports 5"
-    ]
-   }
-  },
-  {
-   "id": 990015,
-   "utc": "2026-11-17T16:00:00Z",
-   "comp": "CAN27Q",
-   "home": "Gambia",
-   "away": "Ivory Coast",
-   "channels": {
-    "FR": [
-     "beIN Sports 4"
-    ],
-    "CI": [
-     "RTI 1"
-    ]
-   }
-  },
-  {
-   "id": 990016,
-   "utc": "2026-11-17T16:00:00Z",
-   "comp": "CAN27Q",
-   "home": "Libya",
-   "away": "Tunisia",
-   "channels": {
-    "FR": [
-     "beIN Sports 2"
-    ],
-    "TN": [
-     "El Watania 1"
-    ],
-    "MENA": [
-     "beIN Sports"
-    ]
-   }
-  },
-  {
-   "id": 990017,
-   "utc": "2026-11-17T16:00:00Z",
-   "comp": "CAN27Q",
-   "home": "Togo",
-   "away": "Algeria",
-   "channels": {
-    "FR": [
-     "beIN Sports 1"
-    ],
-    "DZ": [
-     "EPTV"
-    ],
-    "MENA": [
-     "beIN Sports"
-    ]
-   }
-  },
-  {
-   "id": 990018,
-   "utc": "2026-11-17T19:00:00Z",
-   "comp": "CAN27Q",
-   "home": "Rwanda",
-   "away": "Mali",
-   "channels": {
-    "FR": [
-     "beIN Sports 5"
-    ]
-   }
-  },
-  {
-   "id": 990019,
-   "utc": "2026-11-17T19:00:00Z",
-   "comp": "CAN27Q",
-   "home": "Congo",
-   "away": "Comoros",
-   "channels": {
-    "FR": [
-     "beIN Sports 4"
-    ]
-   }
-  },
-  {
-   "id": 990020,
-   "utc": "2026-11-17T20:00:00Z",
-   "comp": "CAN27Q",
-   "home": "Niger",
-   "away": "Morocco",
-   "channels": {
-    "FR": [
-     "beIN Sports 1"
-    ],
-    "MA": [
-     "Arryadia"
-    ],
-    "MENA": [
-     "beIN Sports"
-    ]
-   }
-  }
- ]
 }
