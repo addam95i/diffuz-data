@@ -61,6 +61,15 @@ if (process.env.DIFFUZ_TSDB_SAMPLE) {
   }
 }
 
+// Noms de chaînes à corriger : TheSportsDB écrit parfois « Multisports Live 4 » pour les chaînes Canal+ Live (France).
+const CHANNEL_FIX = [
+  { country: 'FR', re: /^(?:canal\+?\s*)?multi[- ]?sports?\s*(?:live)?\s*(\d+)$/i, to: 'Canal+ Live $1' },
+];
+const fixChannel = (name, code) => {
+  for (const f of CHANNEL_FIX) if ((!f.country || f.country === code) && f.re.test(name)) return name.replace(f.re, f.to);
+  return name;
+};
+
 // Chaînes par match : { idEvent: { pays: [chaînes] } }
 const unknownCountries = new Set();
 const usedCountries = {};
@@ -69,11 +78,12 @@ const tvInfo = {};
 for (const row of tv) {
   if (row.strSport && row.strSport !== 'Soccer') continue;
   const id = String(row.idEvent || '');
-  const name = String(row.strChannel || '').trim();
-  if (!id || !name) continue;
+  const rawName = String(row.strChannel || '').trim();
+  if (!id || !rawName) continue;
   const s = slug(row.strCountry) || 'international';
   let c = countryMap[s];
   if (!c) { unknownCountries.add(row.strCountry); c = countryMap.international; }
+  const name = fixChannel(rawName, c.code);
   usedCountries[c.code] = { fr: c.fr, en: c.en, region: c.region };
   const byC = (channelsByEvent[id] = channelsByEvent[id] || {});
   const list = (byC[c.code] = byC[c.code] || []);
@@ -185,7 +195,12 @@ for (const m of matches) {
   if (def) for (const [code, list] of Object.entries(def)) if (!m.channels[code]) m.channels[code] = [...list];
   // Changement de diffuseur en cours de saison (ex. Ligue Europa sur beIN SPORTS en France dès janvier 2027).
   for (const c of manual.leagueChannelsChanges || []) {
-    if (c.league === lid && m.utc >= c.from) for (const [code, list] of Object.entries(c.channels)) m.channels[code] = [...list];
+    if (c.league !== lid || m.utc < c.from) continue;
+    for (const [code, list] of Object.entries(c.channels)) {
+      // Si TheSportsDB donne déjà la chaîne précise du nouveau diffuseur (ex. « beIN SPORTS 1 »), on la garde.
+      const brand = list[0].split(' ')[0].toLowerCase();
+      if (!(m.channels[code] || []).some((x) => x.toLowerCase().includes(brand))) m.channels[code] = [...list];
+    }
   }
   const ov = (manual.matchChannels || {})[pairKey(m.home, m.away)];
   if (ov) for (const [code, list] of Object.entries(ov)) m.channels[code] = [...list];
