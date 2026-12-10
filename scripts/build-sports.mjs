@@ -97,6 +97,15 @@ const utcOf = (ts, date, time) => {
 };
 const clean = (s) => String(s || '').replace(/\s+/g, ' ').trim();
 
+// Noms de chaînes à corriger : TheSportsDB écrit parfois « Multisports Live 4 » pour les chaînes Canal+ Live (France).
+const CHANNEL_FIX = [
+  { country: 'FR', re: /^(?:canal\+?\s*)?multi[- ]?sports?\s*(?:live)?\s*(\d+)$/i, to: 'Canal+ Live $1' },
+];
+const fixChannel = (name, code) => {
+  for (const f of CHANNEL_FIX) if ((!f.country || f.country === code) && f.re.test(name)) return name.replace(f.re, f.to);
+  return name;
+};
+
 const unknownCountries = new Set();
 const usedCountries = {};
 const competitions = {};
@@ -114,10 +123,11 @@ for (const [name, sport] of Object.entries(SPORTS)) {
   for (const row of tv) {
     if (row.strSport && row.strSport !== name) continue;
     const id = String(row.idEvent || '');
-    const ch = clean(row.strChannel);
-    if (!id || !ch) continue;
+    const rawCh = clean(row.strChannel);
+    if (!id || !rawCh) continue;
     let c = countryMap[slug(row.strCountry) || 'international'];
     if (!c) { unknownCountries.add(row.strCountry); c = countryMap.international; }
+    const ch = fixChannel(rawCh, c.code);
     usedCountries[c.code] = { fr: c.fr, en: c.en, region: c.region };
     const byC = (channelsByEvent[id] = channelsByEvent[id] || {});
     const list = (byC[c.code] = byC[c.code] || []);
