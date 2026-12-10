@@ -183,6 +183,10 @@ for (const m of matches) {
   const lid = m.comp.startsWith('L') ? m.comp.slice(1) : '';
   const def = (manual.leagueChannels || {})[lid];
   if (def) for (const [code, list] of Object.entries(def)) if (!m.channels[code]) m.channels[code] = [...list];
+  // Changement de diffuseur en cours de saison (ex. Ligue Europa sur beIN SPORTS en France dès janvier 2027).
+  for (const c of manual.leagueChannelsChanges || []) {
+    if (c.league === lid && m.utc >= c.from) for (const [code, list] of Object.entries(c.channels)) m.channels[code] = [...list];
+  }
   const ov = (manual.matchChannels || {})[pairKey(m.home, m.away)];
   if (ov) for (const [code, list] of Object.entries(ov)) m.channels[code] = [...list];
 }
