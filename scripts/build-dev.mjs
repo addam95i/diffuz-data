@@ -59,6 +59,21 @@ if (process.env.DIFFUZ_TSDB_SAMPLE) {
     events.push(...ev);
     tv.push(...t);
   }
+  // Complément : la liste du jour (eventstv) est souvent incomplète ; on demande aussi
+  // les chaînes match par match pour les grandes compétitions d'aujourd'hui et des 2 jours suivants.
+  const EXTRA_LEAGUES = new Set([...Object.keys(BIG), '4481', '5071']);
+  const soon = new Set(dates.slice(1, 4));
+  const wanted = events.filter((e) => EXTRA_LEAGUES.has(String(e.idLeague)) && soon.has(String(e.dateEvent))).slice(0, 80);
+  let added = 0;
+  for (const e of wanted) {
+    try {
+      const rows = (await get(`lookuptv.php?id=${e.idEvent}`)).tvevent || [];
+      tv.push(...rows);
+      added += rows.length;
+    } catch (err) { console.warn(`lookuptv ${e.idEvent} : ${err.message}`); }
+    await sleep(700);
+  }
+  console.log(`Complément match par match : ${wanted.length} matchs, ${added} diffusions`);
 }
 
 // Noms de chaînes à corriger : TheSportsDB écrit parfois « Multisports Live 4 » pour les chaînes Canal+ Live (France).
