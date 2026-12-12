@@ -59,19 +59,6 @@ if (process.env.DIFFUZ_TSDB_SAMPLE) {
     events.push(...ev);
     tv.push(...t);
   }
-  // Essai de l'API v2 de TheSportsDB (liste TV du jour), parfois plus complète que la v1.
-  for (const d of dates.slice(1, 4)) {
-    try {
-      const res = await fetch(`https://www.thesportsdb.com/api/v2/json/filter/tv/day/${d}`, { headers: { 'X-API-KEY': process.env.THESPORTSDB_KEY } });
-      if (!res.ok) { console.log(`API v2 ${d} : réponse ${res.status}`); continue; }
-      const j = await res.json();
-      const rows = Object.values(j || {}).find(Array.isArray) || [];
-      const ok = rows.filter((r) => r && r.idEvent && r.strChannel && (!r.strSport || r.strSport === 'Soccer'));
-      tv.push(...ok);
-      console.log(`API v2 ${d} : ${rows.length} lignes, ${ok.length} diffusions foot`);
-    } catch (e) { console.log(`API v2 ${d} : ${e.message}`); }
-    await sleep(800);
-  }
 }
 
 // Noms de chaînes à corriger : TheSportsDB écrit parfois « Multisports Live 4 » pour les chaînes Canal+ Live (France).
