@@ -59,21 +59,19 @@ if (process.env.DIFFUZ_TSDB_SAMPLE) {
     events.push(...ev);
     tv.push(...t);
   }
-  // Complément : la liste du jour (eventstv) est souvent incomplète ; on demande aussi
-  // les chaînes match par match pour les grandes compétitions d'aujourd'hui et des 2 jours suivants.
-  const EXTRA_LEAGUES = new Set([...Object.keys(BIG), '4481', '5071']);
-  const soon = new Set(dates.slice(1, 4));
-  const wanted = events.filter((e) => EXTRA_LEAGUES.has(String(e.idLeague)) && soon.has(String(e.dateEvent))).slice(0, 80);
-  let added = 0;
-  for (const e of wanted) {
+  // Essai de l'API v2 de TheSportsDB (liste TV du jour), parfois plus complète que la v1.
+  for (const d of dates.slice(1, 4)) {
     try {
-      const rows = (await get(`lookuptv.php?id=${e.idEvent}`)).tvevent || [];
-      tv.push(...rows);
-      added += rows.length;
-    } catch (err) { console.warn(`lookuptv ${e.idEvent} : ${err.message}`); }
-    await sleep(700);
+      const res = await fetch(`https://www.thesportsdb.com/api/v2/json/filter/tv/day/${d}`, { headers: { 'X-API-KEY': process.env.THESPORTSDB_KEY } });
+      if (!res.ok) { console.log(`API v2 ${d} : réponse ${res.status}`); continue; }
+      const j = await res.json();
+      const rows = Object.values(j || {}).find(Array.isArray) || [];
+      const ok = rows.filter((r) => r && r.idEvent && r.strChannel && (!r.strSport || r.strSport === 'Soccer'));
+      tv.push(...ok);
+      console.log(`API v2 ${d} : ${rows.length} lignes, ${ok.length} diffusions foot`);
+    } catch (e) { console.log(`API v2 ${d} : ${e.message}`); }
+    await sleep(800);
   }
-  console.log(`Complément match par match : ${wanted.length} matchs, ${added} diffusions`);
 }
 
 // Noms de chaînes à corriger : TheSportsDB écrit parfois « Multisports Live 4 » pour les chaînes Canal+ Live (France).
