@@ -39,6 +39,12 @@ jobs:
         run: node scripts/build-sports.mjs
         env:
           THESPORTSDB_KEY: ${{ secrets.THESPORTSDB_KEY }}
+      - name: Logos des chaînes
+        continue-on-error: true
+        run: node scripts/logos.mjs
+      - name: Version en ligne sur le Play Store
+        continue-on-error: true
+        run: node scripts/store-version.mjs
       - name: Publier le fichier pour l'appli
         run: |
           git config user.name "diffuz-bot"
