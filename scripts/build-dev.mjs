@@ -122,6 +122,47 @@ const INTL = [
   { re: /\bfifa\b|international|friendl|world cup|nations|olympic|qualif/i, fr: 'International', en: 'International', flag: 'INT' },
 ];
 
+// Programme vérifié (data/verified.json) : chaînes recopiées à la main depuis Footao (France)
+// et LiveOnSat (reste du monde), chacune liée à un match ET à sa date (jour à Paris).
+// Pendant le test, il ne sert qu'à public/matches-test.json (appli Dev) ;
+// public/matches-dev.json (appli du Play Store) reste tel quel.
+let verified = { matches: [] };
+try { verified = JSON.parse(await readFile(new URL('data/verified.json', root), 'utf8')); } catch (e) { console.log('data/verified.json absent ou illisible : aucune chaîne vérifiée.'); }
+const parisDay = (utc) => new Date(utc).toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
+const parisMin = (utc) => { const [h, m] = new Date(utc).toLocaleTimeString('fr-FR', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit' }).split(':'); return Number(h) * 60 + Number(m); };
+// Noms français (Footao) -> noms TheSportsDB, pour retrouver le même match.
+const FR_NAMES = {
+  naples: 'napoli', francfort: 'frankfurt', copenhague: 'copenhagen', 'st-trond': 'sint-truiden', thoune: 'thun',
+  seville: 'sevilla', barcelone: 'barcelona', valence: 'valencia', 'la-corogne': 'coruna', grenade: 'granada', cadix: 'cadiz',
+  gerone: 'girona', saragosse: 'zaragoza', carthagene: 'cartagena', cologne: 'koln', hanovre: 'hannover', nuremberg: 'nurnberg',
+  mayence: 'mainz', turin: 'torino', genes: 'genoa', florence: 'fiorentina', venise: 'venezia', parme: 'parma', bologne: 'bologna',
+  rome: 'roma', 'etoile-rouge': 'zvezda-belgrade', fribourg: 'freiburg', psg: 'paris-saint-germain', 'saint-etienne': 'etienne',
+  'st-etienne': 'etienne', munich: 'munchen', lisbonne: 'lisbon', 'st-pauli': 'pauli', 'red-star-belgrade': 'zvezda-belgrade',
+  'crvena-zvezda': 'zvezda-belgrade', 'manchester-u': 'manchester-united', 'manchester-c': 'manchester-city', 'man-city': 'manchester-city',
+  'man-united': 'manchester-united', 'man-utd': 'manchester-united',
+};
+const STOP = new Set(['fc', 'cf', 'sc', 'ac', 'as', 'ol', 'om', 'us', 'fk', 'sk', 'cd', 'ud', 'rc', 'afc', 'club', 'de', 'del', 'la', 'le',
+  'les', 'real', 'al', 'el', 'the', 'fem', 'women', 'feminin', 'feminine', 'ladies', 'sv', 'vfb', 'vfl', 'tsg', 'ssc', 'calcio', 'cp', 'sad']);
+const toks = (name) => {
+  let x = slug(name);
+  for (const [k, v] of Object.entries(FR_NAMES)) x = x.replace(new RegExp(`(^|-)${k}(?=-|$)`, 'g'), `$1${v}`);
+  return x.split('-').filter((t) => t.length >= 3 && !STOP.has(t));
+};
+const sameTeam = (a, b) => {
+  if (slug(a) === slug(b)) return true;
+  const A = toks(a), B = toks(b);
+  return A.some((x) => B.some((y) => x === y || (Math.min(x.length, y.length) >= 4 && (x.includes(y) || y.includes(x)))));
+};
+const isWomen = (s) => /(^|-)(fem|women|feminin|feminine|ladies|w)(-|$)/.test(slug(s));
+// Une entrée correspond à un match : même jour à Paris, et soit le même identifiant TheSportsDB,
+// soit la même heure (à 1 h près) et les deux mêmes équipes (noms comparés avec souplesse).
+const findVerified = (id, home, away, utc) => (verified.matches || []).filter((v) => v && v.date && v.channels
+  && v.date === parisDay(utc)
+  && ((v.id && String(v.id) === String(id))
+    || ((!v.time || Math.abs(parisMin(utc) - (Number(v.time.slice(0, 2)) * 60 + Number(v.time.slice(3, 5)))) <= 60)
+      && isWomen(`${v.home} ${v.away}`) === isWomen(`${home} ${away}`)
+      && sameTeam(v.home, home) && sameTeam(v.away, away))));
+
 const competitions = {};
 const matches = [];
 const seen = new Set();
@@ -132,9 +173,12 @@ function addMatch(id, e) {
   const idLeague = e && e.idLeague ? String(e.idLeague) : '';
   const big = BIG[idLeague];
   const tsdbCh = channelsByEvent[id] || {};
-  if (!big && !Object.keys(tsdbCh).length) return; // petit championnat sans chaîne connue : on ne l'affiche pas
   const utc = e ? utcOf(e.strTimestamp, e.dateEvent, e.strTime) : utcOf(row && row.strTimeStamp, row && row.dateEvent, row && row.strTime);
   if (!utc) return;
+  const [h, a] = e ? [e.strHomeTeam, e.strAwayTeam] : splitEvent(row && row.strEvent);
+  // Petit championnat sans chaîne connue : on ne l'affiche pas, sauf s'il est dans le programme vérifié (version test seulement).
+  const onlyTest = !big && !Object.keys(tsdbCh).length;
+  if (onlyTest && !findVerified(id, h, a, utc).length) return;
 
   let comp = big;
   if (!comp) {
@@ -165,7 +209,6 @@ function addMatch(id, e) {
     }
   }
 
-  const [h, a] = e ? [e.strHomeTeam, e.strAwayTeam] : splitEvent(row && row.strEvent);
   matches.push({
     id: Number(id),
     utc,
@@ -174,6 +217,7 @@ function addMatch(id, e) {
     home: h || 'À déterminer',
     away: a || 'À déterminer',
     channels,
+    ...(onlyTest ? { onlyTest: true } : {}),
   });
   seen.add(id);
 }
@@ -247,24 +291,56 @@ for (const c of Object.values(rights.competitions)) {
   }
 }
 
-const count = {};
-matches.forEach((m) => { count[m.comp] = (count[m.comp] || 0) + 1; });
-const others = Object.keys(competitions).filter((c) => !BIG_ORDER.includes(c) && count[c])
-  .sort((x, y) => (x === 'OTHER') - (y === 'OTHER') || count[y] - count[x] || competitions[x].name.localeCompare(competitions[y].name));
-for (const c of Object.keys(competitions)) if (!BIG_ORDER.includes(c) && !count[c]) delete competitions[c];
-
-const out = {
-  updatedAt: new Date().toISOString(),
-  season: rights.season,
-  credits: 'Matchs et chaînes : TheSportsDB.com. Diffuseurs officiels des grandes compétitions : data/rights.json.',
-  order: [...BIG_ORDER, ...others],
-  countries: usedCountries,
-  competitions,
-  matches,
+const buildOut = (list) => {
+  const count = {};
+  list.forEach((m) => { count[m.comp] = (count[m.comp] || 0) + 1; });
+  const comps = {};
+  for (const [c, v] of Object.entries(competitions)) if (BIG_ORDER.includes(c) || count[c]) comps[c] = v;
+  const others = Object.keys(comps).filter((c) => !BIG_ORDER.includes(c))
+    .sort((x, y) => (x === 'OTHER') - (y === 'OTHER') || count[y] - count[x] || comps[x].name.localeCompare(comps[y].name));
+  return {
+    updatedAt: new Date().toISOString(),
+    season: rights.season,
+    credits: 'Matchs et chaînes : TheSportsDB.com. Diffuseurs officiels des grandes compétitions : data/rights.json.',
+    order: [...BIG_ORDER, ...others],
+    countries: usedCountries,
+    competitions: comps,
+    matches: list,
+  };
 };
+const out = buildOut(matches.filter((m) => !m.onlyTest));
 
 await mkdir(new URL('public/', root), { recursive: true });
 await writeFile(new URL('public/matches-dev.json', root), JSON.stringify(out));
 const nbCh = matches.reduce((n, m) => n + Object.values(m.channels).reduce((k, l) => k + l.length, 0), 0);
 console.log(`${matches.length} matchs, ${Object.keys(competitions).length} compétitions, ${nbCh} diffusions, ${Object.keys(usedCountries).length} pays -> public/matches-dev.json`);
 if (unknownCountries.size) console.log('Pays à ajouter dans data/countries.json :', [...unknownCountries].join(', '));
+
+// Version test (public/matches-test.json) : mêmes matchs + programme vérifié, qui passe avant
+// TheSportsDB et les diffuseurs par défaut. Sans entrée pour un match, rien ne change.
+const test = JSON.parse(JSON.stringify(buildOut(matches)));
+let nbVerified = 0;
+const used = new Set();
+for (const m of test.matches) {
+  delete m.onlyTest;
+  const found = findVerified(m.id, m.home, m.away, m.utc);
+  if (!found.length) continue;
+  for (const v of found) {
+    used.add(v);
+    for (const [code, list] of Object.entries(v.channels)) {
+      if (!Array.isArray(list) || !list.length) continue;
+      m.channels[code] = [...list];
+      if (!test.countries[code]) {
+        const c = Object.values(countryMap).find((y) => y.code === code);
+        if (c) test.countries[code] = { fr: c.fr, en: c.en, region: c.region };
+      }
+      m.verified = [...new Set([...(m.verified || []), code])];
+    }
+  }
+  nbVerified++;
+}
+test.credits += ' Chaînes vérifiées : programme saisi à la main (data/verified.json).';
+await writeFile(new URL('public/matches-test.json', root), JSON.stringify(test));
+console.log(`${nbVerified} matchs avec chaînes vérifiées -> public/matches-test.json`);
+const unused = (verified.matches || []).filter((v) => v && !used.has(v));
+if (unused.length) console.log(`${unused.length} entrées vérifiées sans match correspondant :`, unused.map((v) => `${v.date} ${v.home} - ${v.away}`).join(' ; '));
