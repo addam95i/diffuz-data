@@ -154,7 +154,8 @@ async function main() {
   }
 
   const byKey = {};
-  for (const n of Object.keys(cat.logos)) if (cat.logos[n][1] !== 'x') byKey[key(n)] = byKey[key(n)] || n;
+  const tight = (k) => k.replace(/ /g, ''); // « ITV 1 » = « ITV1 »
+  for (const n of Object.keys(cat.logos)) if (cat.logos[n][1] !== 'x') for (const k of [key(n), tight(key(n))]) byKey[k] = byKey[k] || n;
   const used = new Set();
   for (const f of ['matches-test.json', 'matches-dev.json', 'sports-dev.json']) {
     const d = await readJson(new URL(`public/${f}`, root), {});
@@ -167,7 +168,7 @@ async function main() {
   for (const n of used) {
     if (cat.logos[n] && cat.logos[n][1] !== 'x') continue;
     const k = key(String(n).replace(/\(.*?\)/g, ' '));
-    let hit = byKey[k];
+    let hit = byKey[k] || byKey[tight(k)];
     if (!hit) for (const [re, names] of BRANDS) if (re.test(k)) { hit = names.map((x) => byKey[x]).find(Boolean); break; }
     if (hit) cat.alias[n] = hit; else missing.push(n);
   }
