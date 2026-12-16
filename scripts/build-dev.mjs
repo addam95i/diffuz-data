@@ -220,6 +220,9 @@ function addMatch(id, e) {
     away: a || 'À déterminer',
     channels,
     ...(onlyTest ? { onlyTest: true } : {}),
+    // Écussons des équipes (petite taille), pour la version test seulement.
+    ...(e && e.strHomeTeamBadge ? { hb: `${e.strHomeTeamBadge}/tiny` } : {}),
+    ...(e && e.strAwayTeamBadge ? { ab: `${e.strAwayTeamBadge}/tiny` } : {}),
   });
   seen.add(id);
 }
@@ -310,7 +313,7 @@ const buildOut = (list) => {
     matches: list,
   };
 };
-const out = buildOut(matches.filter((m) => !m.onlyTest));
+const out = buildOut(matches.filter((m) => !m.onlyTest).map(({ hb, ab, ...m }) => m));
 
 await mkdir(new URL('public/', root), { recursive: true });
 await writeFile(new URL('public/matches-dev.json', root), JSON.stringify(out));
