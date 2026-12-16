@@ -7,6 +7,7 @@
 //   (le dossier contient, pour chaque sport, <Sport>-events.json et <Sport>-tv.json)
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { collectLogos } from './logos.mjs';
 
 const root = new URL('../', import.meta.url);
 const countryMap = JSON.parse(await readFile(new URL('data/countries.json', root), 'utf8')).countries;
@@ -116,6 +117,7 @@ for (const [name, sport] of Object.entries(SPORTS)) {
   let got;
   try { got = await fetchSport(name); } catch (e) { console.error(`${name} : ${e.message}`); continue; }
   const { events, tv } = got;
+  await collectLogos(tv); // logos des chaînes -> public/logos.json
 
   // Chaînes par événement : { idEvent: { pays: [chaînes] } }
   const channelsByEvent = {};

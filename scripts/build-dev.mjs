@@ -7,6 +7,7 @@
 //   (le dossier contient events.json et tv.json, au format des réponses TheSportsDB)
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { collectLogos } from './logos.mjs';
 
 const root = new URL('../', import.meta.url);
 const rights = JSON.parse(await readFile(new URL('data/rights.json', root), 'utf8'));
@@ -69,6 +70,8 @@ const fixChannel = (name, code) => {
   for (const f of CHANNEL_FIX) if ((!f.country || f.country === code) && f.re.test(name)) return name.replace(f.re, f.to);
   return name;
 };
+
+await collectLogos(tv); // logos des chaînes -> public/logos.json
 
 // Chaînes par match : { idEvent: { pays: [chaînes] } }
 const unknownCountries = new Set();
