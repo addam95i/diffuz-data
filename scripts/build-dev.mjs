@@ -139,10 +139,12 @@ const FR_NAMES = {
   rome: 'roma', 'etoile-rouge': 'zvezda-belgrade', fribourg: 'freiburg', psg: 'paris-saint-germain', 'saint-etienne': 'etienne',
   'st-etienne': 'etienne', munich: 'munchen', lisbonne: 'lisbon', 'st-pauli': 'pauli', 'red-star-belgrade': 'zvezda-belgrade',
   'crvena-zvezda': 'zvezda-belgrade', 'manchester-u': 'manchester-united', 'manchester-c': 'manchester-city', 'man-city': 'manchester-city',
-  'man-united': 'manchester-united', 'man-utd': 'manchester-united',
+  'man-united': 'manchester-united', 'man-utd': 'manchester-united', wolves: 'wolverhampton',
 };
 const STOP = new Set(['fc', 'cf', 'sc', 'ac', 'as', 'ol', 'om', 'us', 'fk', 'sk', 'cd', 'ud', 'rc', 'afc', 'club', 'de', 'del', 'la', 'le',
-  'les', 'real', 'al', 'el', 'the', 'fem', 'women', 'feminin', 'feminine', 'ladies', 'sv', 'vfb', 'vfl', 'tsg', 'ssc', 'calcio', 'cp', 'sad']);
+  'les', 'real', 'al', 'el', 'the', 'fem', 'women', 'feminin', 'feminine', 'ladies', 'sv', 'vfb', 'vfl', 'tsg', 'ssc', 'calcio', 'cp', 'sad',
+  // Mots trop courants pour reconnaître une équipe à eux seuls (ex. « Colchester United » ≠ « Boston United »).
+  'united', 'city', 'town', 'county', 'rovers', 'wanderers', 'athletic', 'albion', 'hotspur', 'wfc', 'olympique', 'borussia', 'sport', 'sports']);
 const toks = (name) => {
   let x = slug(name);
   for (const [k, v] of Object.entries(FR_NAMES)) x = x.replace(new RegExp(`(^|-)${k}(?=-|$)`, 'g'), `$1${v}`);
