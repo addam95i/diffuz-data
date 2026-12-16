@@ -96,6 +96,7 @@ const utcOf = (ts, date, time) => {
   const d = new Date(/Z|[+-]\d\d:?\d\d$/.test(raw) ? raw : raw + 'Z');
   return isNaN(d) ? null : d.toISOString().replace('.000Z', 'Z');
 };
+const num = (v) => (v === null || v === undefined || v === '' || isNaN(Number(v)) ? null : Number(v));
 const clean = (s) => String(s || '').replace(/\s+/g, ' ').trim();
 
 // Noms de chaînes à corriger : TheSportsDB écrit parfois « Multisports Live 4 » pour les chaînes Canal+ Live (France).
@@ -165,6 +166,8 @@ for (const [name, sport] of Object.entries(SPORTS)) {
       };
     }
 
+    if (e && e.strLeagueBadge) competitions[comp].logo = `${e.strLeagueBadge}/tiny`;
+
     const title = clean((e && e.strEvent) || (row && row.strEvent));
     let home = clean(e && e.strHomeTeam);
     let away = clean(e && e.strAwayTeam);
@@ -185,6 +188,11 @@ for (const [name, sport] of Object.entries(SPORTS)) {
     };
     // Combats, Grands Prix, tournois : le nom de l'événement sert de titre.
     if ((TITLE_SPORTS.includes(sport) || !m.away) && title) m.title = title;
+    // Score final, affiché dans la liste pour les matchs terminés.
+    if (e && m.away && m.status === 'FINISHED' && num(e.intHomeScore) !== null && num(e.intAwayScore) !== null) {
+      m.sh = num(e.intHomeScore);
+      m.sa = num(e.intAwayScore);
+    }
     matches.push(m);
     seen.add(id);
   }

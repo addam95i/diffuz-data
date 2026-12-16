@@ -171,6 +171,8 @@ const findVerified = (id, home, away, utc) => (verified.matches || []).filter((v
 const competitions = {};
 const matches = [];
 const seen = new Set();
+const compLogos = {}; // écussons des compétitions, pour la version test seulement
+const num = (v) => (v === null || v === undefined || v === '' || isNaN(Number(v)) ? null : Number(v));
 
 function addMatch(id, e) {
   if (seen.has(id)) return;
@@ -205,6 +207,9 @@ function addMatch(id, e) {
     }
   }
 
+  if (e && e.strLeagueBadge) compLogos[comp] = `${e.strLeagueBadge}/tiny`;
+  const done = e && STATUS[String(e.strStatus || '').toUpperCase()] === 'FINISHED' && num(e.intHomeScore) !== null && num(e.intAwayScore) !== null;
+
   // Chaînes exactes du match ; pour les 6 grandes compétitions, on complète avec nos diffuseurs officiels.
   const channels = {};
   for (const [code, list] of Object.entries(tsdbCh)) channels[code] = [...list];
@@ -226,6 +231,8 @@ function addMatch(id, e) {
     // Écussons des équipes (petite taille), pour la version test seulement.
     ...(e && e.strHomeTeamBadge ? { hb: `${e.strHomeTeamBadge}/tiny` } : {}),
     ...(e && e.strAwayTeamBadge ? { ab: `${e.strAwayTeamBadge}/tiny` } : {}),
+    // Score final (version test seulement) : affiché dans la liste pour les matchs terminés.
+    ...(done ? { sh: num(e.intHomeScore), sa: num(e.intAwayScore) } : {}),
   });
   seen.add(id);
 }
@@ -316,7 +323,7 @@ const buildOut = (list) => {
     matches: list,
   };
 };
-const out = buildOut(matches.filter((m) => !m.onlyTest).map(({ hb, ab, ...m }) => m));
+const out = buildOut(matches.filter((m) => !m.onlyTest).map(({ hb, ab, sh, sa, ...m }) => m));
 
 await mkdir(new URL('public/', root), { recursive: true });
 await writeFile(new URL('public/matches-dev.json', root), JSON.stringify(out));
@@ -327,6 +334,7 @@ if (unknownCountries.size) console.log('Pays à ajouter dans data/countries.json
 // Version test (public/matches-test.json) : mêmes matchs + programme vérifié, qui passe avant
 // TheSportsDB et les diffuseurs par défaut. Sans entrée pour un match, rien ne change.
 const test = JSON.parse(JSON.stringify(buildOut(matches)));
+for (const [c, v] of Object.entries(test.competitions)) if (compLogos[c]) v.logo = compLogos[c];
 let nbVerified = 0;
 const used = new Set();
 for (const m of test.matches) {
