@@ -7,7 +7,8 @@
 //
 // public/logos.json : { base, logos: { nom: [fichier, fond] }, alias: { nom affiché: nom du catalogue } }
 //   fond : 'w' = fond blanc, 'd' = fond sombre, 'f' = image déjà pleine. Sans logo : l'appli écrit le nom.
-// data/logos-manual.json (facultatif) : { nom: [adresse complète, fond] }, passe avant le catalogue.
+// data/logos-manual.json : { nom: fichier }, logos choisis à la main sur TheSportsDB pour les chaînes
+//   absentes des programmes (ex. noms venus de Footao et LiveOnSat). Le catalogue automatique passe avant.
 
 import { readFile, writeFile } from 'node:fs/promises';
 import { inflateSync } from 'node:zlib';
@@ -28,7 +29,6 @@ const save = async (cat) => {
 export const key = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
   .replace(/\+/g, ' plus ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
-// rename(nom, pays) : même correction de nom que dans le robot (ex. « Multisports Live 4 » → « Canal+ Live 4 »).
 export async function collectLogos(rows) {
   try {
     const cat = await load();
@@ -138,13 +138,13 @@ async function background(file) {
   if (info.cover < 0.01) return 'x';
   if (info.cover > 0.97) return 'f';
   // Logo surtout blanc : illisible sur fond blanc, donc fond sombre.
-  return info.light > 0.45 ? 'd' : 'w';
+  return info.light > 0.3 ? 'd' : 'w';
 }
 
 async function main() {
   const cat = await load();
   const manual = await readJson(new URL('data/logos-manual.json', root), {});
-  for (const [n, v] of Object.entries(manual)) if (Array.isArray(v)) cat.logos[n] = v;
+  for (const [n, v] of Object.entries(manual)) if (!cat.logos[n]) cat.logos[n] = [v];
 
   const todo = Object.keys(cat.logos).filter((n) => !cat.logos[n][1]);
   for (let i = 0; i < todo.length; i += 8) {
