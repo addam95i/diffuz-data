@@ -468,6 +468,12 @@
     {"date":"2026-12-23","time":"16:00","home":"OFI Crete","away":"Asteras Tripolis","comp":"Greek Cup","channels":{"CY":["Cytavision Sports 5"]},"src":"liveonsat"},
     {"date":"2026-12-23","time":"16:00","home":"Kifisia","away":"Kalamata","comp":"Greek Cup","channels":{"CY":["Cytavision Sports 4"]},"src":"liveonsat"},
     {"date":"2026-12-23","time":"18:00","home":"PAOK Thessaloniki","away":"AEL Larissa","comp":"Greek Cup","channels":{"CY":["Cytavision Sports 8"]},"src":"liveonsat"},
-    {"date":"2026-12-23","time":"19:00","home":"Olympiacos","away":"AEK Athens","comp":"Greek Super League 1","channels":{"BA":["Arena Premium 3"],"CY":["Cytavision Sports 3"],"BG":["Diema Sport 2","Play Diema XTRA"],"GR":["Magenta Hellas Sport 1 League"],"AL":["SuperSport 2"]},"src":"liveonsat"}
+    {"date":"2026-12-23","time":"19:00","home":"Olympiacos","away":"AEK Athens","comp":"Greek Super League 1","channels":{"BA":["Arena Premium 3"],"CY":["Cytavision Sports 3"],"BG":["Diema Sport 2","Play Diema XTRA"],"GR":["Magenta Hellas Sport 1 League"],"AL":["SuperSport 2"]},"src":"liveonsat"},
+    {"date":"2026-12-19","time":"12:30","home":"Petrolul","away":"Voluntari","comp":"Romanian Superliga","channels":{"HR":["Arena Sport 2"],"BA":["Arena Sport 6"],"RO":["Digi Sport 1","Prima Sport RO 1"]},"src":"liveonsat"},
+    {"date":"2026-12-19","time":"15:00","home":"Farul Constanta","away":"Arges","comp":"Romanian Superliga","channels":{"HR":["Arena Sport 4"],"RO":["Digi Sport 1","Prima Sport RO 1"]},"src":"liveonsat"},
+    {"date":"2026-12-19","time":"18:00","home":"Botosani","away":"FCSB","comp":"Romanian Superliga","channels":{"BA":["Arena Sport 6"],"HR":["Arena Sport 6"],"RO":["Digi Sport 1","Prima Sport RO 1"]},"src":"liveonsat"},
+    {"date":"2026-12-20","time":"16:00","home":"UTA Arad","away":"Universitatea Cluj","comp":"Romanian Superliga","channels":{"HR":["Arena Sport 9"],"RO":["Digi Sport 1","Prima Sport RO 1"]},"src":"liveonsat"},
+    {"date":"2026-12-20","time":"19:00","home":"Dinamo Bucharest","away":"Rapid Bucharest","comp":"Romanian Superliga","channels":{"BA":["Arena Sport 4"],"HR":["Arena Sport 8"],"RO":["Digi Sport 1","Prima Sport RO 1"]},"src":"liveonsat"},
+    {"date":"2026-12-21","time":"19:00","home":"Universitatea Craiova","away":"Otelul Galati","comp":"Romanian Superliga","channels":{"BA":["Arena Premium 4"],"HR":["Arena Sport 3"],"RO":["Digi Sport 1","Prima Sport RO 1"]},"src":"liveonsat"}
   ]
 }
