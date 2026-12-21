@@ -1,0 +1,40 @@
+name: Base d'équipes
+
+# Une fois par jour, et dès que la liste des championnats ou des surnoms change.
+on:
+  schedule:
+    - cron: '22 4 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/teams.mjs
+      - data/teams-alias.json
+
+permissions:
+  contents: write
+
+concurrency:
+  group: base-equipes
+  cancel-in-progress: true
+
+jobs:
+  teams:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Récupérer les équipes
+        run: node scripts/teams.mjs
+        env:
+          THESPORTSDB_KEY: ${{ secrets.THESPORTSDB_KEY }}
+      - name: Publier la base
+        run: |
+          git config user.name "diffuz-bot"
+          git config user.email "diffuz-bot@users.noreply.github.com"
+          git add public/teams.json data/leagues.json
+          git diff --cached --quiet || git commit -m "Base d'équipes"
+          git pull --rebase -X theirs origin main || true
+          git push

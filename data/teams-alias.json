@@ -1,0 +1,8 @@
+{
+  "_aide": "leagues = championnats à suivre, du plus important au moins important (numéros TheSportsDB, voir data/leagues.json). nations = compétitions d'équipes nationales. alias = surnoms ajoutés à la main, avec le nom exact de TheSportsDB.",
+  "nations": ["4429", "4502", "4496", "4499"],
+  "leagues": ["4334", "4328", "4335", "4332", "4331", "4429", "4480", "4481", "4502", "4496", "4499", "4344", "4337", "4338", "4339", "4668", "4346", "4351", "4406", "4401", "4329", "4400", "4394", "4399", "4330", "4336", "4350", "4387", "4391", "4380", "4424", "4430"],
+  "alias": {
+    "Marseille": ["OM", "Olympique de Marseille"]
+  }
+}
