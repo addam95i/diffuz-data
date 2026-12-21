@@ -46,12 +46,14 @@ for (const f of ['matches-test', 'sports-dev']) {
   const d = await json(`public/${f}.json`, { competitions: {}, matches: [] });
   for (const c of Object.keys(d.competitions)) { const m = c.match(/(\d{4,})$/); if (m) seenComps.push(m[1]); }
 }
-const follow = [...new Set([...wanted, ...Object.keys(old.leagues || {}), ...seenComps])].filter((id) => all[id]);
+const follow = [...new Set([...wanted, ...(old.follow || []), ...seenComps])]
+  .filter((id) => all[id] && all[id][1] !== 'fighting'); // combats : pas d'équipes
 const missing = wanted.filter((id) => !all[id]);
 if (missing.length) console.log('Championnats introuvables :', missing.join(', '));
 
 // 3. Leurs équipes.
-const teams = new Map((old.teams || []).map((t) => [t[0], t]));
+// Le rang des anciennes équipes est mis à la fin : il est recalculé pour celles qu'on retrouve.
+const teams = new Map((old.teams || []).filter((t) => (all[t[2]] || [])[1] !== 'fighting').map((t) => [t[0], [...t.slice(0, 6), 999, t[7]]]));
 const NATIONS = new Set((conf.nations || []).map(String));
 const manual = {};
 for (const [n, list] of Object.entries(conf.alias || {})) manual[norm(n)] = list;
@@ -76,7 +78,7 @@ for (const [rank, id] of follow.entries()) {
     const mk = `${norm(t.strTeam)}`;
     if (manual[mk] && all[home][1] === 'soccer' && t.strGender !== 'Female') { al.unshift(...manual[mk]); usedManual.add(mk); }
     const seen = new Set([mk]);
-    const alias = al.map((x) => String(x || '').replace(/[|]/g, ' ').trim()).filter((x) => {
+    const alias = al.map((x) => String(x || '').replace(/[|]/g, ' ').replace(/[\u200e\u200f]/g, '').replace(/\s+/g, ' ').trim()).filter((x) => {
       const n = norm(x);
       if (n.length < 2 || x.length > 45 || seen.has(n)) return false;
       seen.add(n); return true;
@@ -90,10 +92,9 @@ if (ok < 5) { console.error('Trop peu de réponses : public/teams.json reste tel
 const leagues = {};
 const list = [...teams.values()].sort((a, b) => a[6] - b[6] || a[1].localeCompare(b[1]));
 for (const t of list) if (all[t[2]]) leagues[t[2]] = all[t[2]];
-for (const id of follow) leagues[id] = all[id];
 await mkdir(new URL('public/', root), { recursive: true });
 await writeFile(new URL('public/teams.json', root), JSON.stringify({
-  updatedAt: new Date().toISOString().slice(0, 10), base: 'https://r2.thesportsdb.com/images/media/team/badge/', leagues, teams: list,
+  updatedAt: new Date().toISOString().slice(0, 10), base: 'https://r2.thesportsdb.com/images/media/team/badge/', follow, leagues, teams: list,
 }));
 console.log(`${list.length} équipes, ${follow.length} championnats -> public/teams.json`);
 const lost = Object.keys(conf.alias || {}).filter((n) => !usedManual.has(norm(n)));

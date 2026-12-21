@@ -1,8 +1,471 @@
 {
-  "_aide": "leagues = championnats à suivre, du plus important au moins important (numéros TheSportsDB, voir data/leagues.json). nations = compétitions d'équipes nationales. alias = surnoms ajoutés à la main, avec le nom exact de TheSportsDB.",
-  "nations": ["4429", "4502", "4496", "4499"],
-  "leagues": ["4334", "4328", "4335", "4332", "4331", "4429", "4480", "4481", "4502", "4496", "4499", "4344", "4337", "4338", "4339", "4668", "4346", "4351", "4406", "4401", "4329", "4400", "4394", "4399", "4330", "4336", "4350", "4387", "4391", "4380", "4424", "4430"],
-  "alias": {
-    "Marseille": ["OM", "Olympique de Marseille"]
-  }
+ "_aide": "leagues = championnats à suivre, du plus important au moins important (numéros TheSportsDB, voir data/leagues.json). nations = compétitions d'équipes nationales. alias = surnoms ajoutés à la main, avec le nom exact de TheSportsDB (foot masculin).",
+ "nations": [
+  "4429",
+  "4502",
+  "4496",
+  "4499",
+  "4490",
+  "5518",
+  "5514",
+  "5515",
+  "5513",
+  "5516",
+  "5520",
+  "4866",
+  "4873"
+ ],
+ "leagues": [
+  "4334",
+  "4328",
+  "4335",
+  "4332",
+  "4331",
+  "4429",
+  "4480",
+  "4481",
+  "5071",
+  "4502",
+  "4490",
+  "5518",
+  "4496",
+  "5520",
+  "5514",
+  "4499",
+  "5515",
+  "4866",
+  "5513",
+  "4873",
+  "5516",
+  "4344",
+  "4337",
+  "4338",
+  "4339",
+  "4668",
+  "4346",
+  "4351",
+  "4406",
+  "4401",
+  "4329",
+  "4400",
+  "4394",
+  "4399",
+  "4330",
+  "4336",
+  "4675",
+  "4621",
+  "4350",
+  "4753",
+  "4520",
+  "4828",
+  "4829",
+  "4754",
+  "4637",
+  "4663",
+  "4720",
+  "5057",
+  "4358",
+  "4347",
+  "4340",
+  "4422",
+  "4631",
+  "4671",
+  "4629",
+  "4354",
+  "4355",
+  "4643",
+  "4497",
+  "4627",
+  "4432",
+  "4686",
+  "4688",
+  "4501",
+  "4633",
+  "4689",
+  "4359",
+  "4791",
+  "4387",
+  "4391",
+  "4380",
+  "4424",
+  "4430",
+  "5172",
+  "4714",
+  "4574",
+  "4446",
+  "4551",
+  "4423",
+  "4546",
+  "4549",
+  "4831",
+  "4536",
+  "4980",
+  "4895",
+  "4894",
+  "4582",
+  "4583",
+  "4889",
+  "5203",
+  "4565",
+  "4865",
+  "4460",
+  "4801"
+ ],
+ "alias": {
+  "Paris Saint-Germain": [
+   "PSG",
+   "Paris SG"
+  ],
+  "Marseille": [
+   "OM"
+  ],
+  "Lyon": [
+   "OL"
+  ],
+  "Lille": [
+   "LOSC"
+  ],
+  "Monaco": [
+   "ASM",
+   "AS Monaco"
+  ],
+  "Rennes": [
+   "SRFC",
+   "Stade Rennais"
+  ],
+  "Lens": [
+   "RCL",
+   "Racing Club de Lens"
+  ],
+  "Nice": [
+   "OGC Nice",
+   "OGCN"
+  ],
+  "Nantes": [
+   "FCN",
+   "FC Nantes"
+  ],
+  "Strasbourg": [
+   "RCSA",
+   "Racing Strasbourg"
+  ],
+  "Saint-Étienne": [
+   "ASSE",
+   "Les Verts",
+   "St Etienne",
+   "Sainté"
+  ],
+  "St Etienne": [
+   "ASSE",
+   "Les Verts",
+   "Saint-Étienne",
+   "Sainté"
+  ],
+  "Saint-Etienne": [
+   "ASSE",
+   "Les Verts",
+   "St Etienne",
+   "Sainté"
+  ],
+  "Bordeaux": [
+   "FCGB",
+   "Girondins"
+  ],
+  "Toulouse": [
+   "TFC",
+   "Téfécé"
+  ],
+  "Montpellier": [
+   "MHSC"
+  ],
+  "Auxerre": [
+   "AJA"
+  ],
+  "Paris FC": [
+   "PFC"
+  ],
+  "Metz": [
+   "FC Metz"
+  ],
+  "Le Havre": [
+   "HAC"
+  ],
+  "Brest": [
+   "SB29"
+  ],
+  "Reims": [
+   "SDR",
+   "Stade de Reims"
+  ],
+  "Red Star": [
+   "Red Star FC"
+  ],
+  "Manchester United": [
+   "Man U",
+   "MU",
+   "Man United",
+   "ManU"
+  ],
+  "Manchester City": [
+   "City",
+   "Man City",
+   "MCFC"
+  ],
+  "Tottenham": [
+   "Spurs"
+  ],
+  "Tottenham Hotspur": [
+   "Spurs",
+   "Tottenham"
+  ],
+  "Arsenal": [
+   "Gunners"
+  ],
+  "Liverpool": [
+   "Reds",
+   "LFC"
+  ],
+  "Chelsea": [
+   "Blues",
+   "CFC"
+  ],
+  "Wolverhampton Wanderers": [
+   "Wolves"
+  ],
+  "Newcastle United": [
+   "Newcastle",
+   "NUFC"
+  ],
+  "West Ham United": [
+   "West Ham"
+  ],
+  "Nottingham Forest": [
+   "Forest"
+  ],
+  "Brighton and Hove Albion": [
+   "Brighton"
+  ],
+  "Barcelona": [
+   "Barça",
+   "Barcelone",
+   "FCB"
+  ],
+  "Real Madrid": [
+   "Real",
+   "Réal"
+  ],
+  "Atlético Madrid": [
+   "Atletico",
+   "Atleti"
+  ],
+  "Atletico Madrid": [
+   "Atleti"
+  ],
+  "Sevilla": [
+   "Séville",
+   "FC Séville"
+  ],
+  "Real Betis": [
+   "Betis Séville",
+   "Betis"
+  ],
+  "Athletic Bilbao": [
+   "Bilbao"
+  ],
+  "Valencia": [
+   "Valence"
+  ],
+  "Real Sociedad": [
+   "Saint-Sébastien"
+  ],
+  "Girona": [
+   "Gérone"
+  ],
+  "Juventus": [
+   "Juve",
+   "Juventus Turin"
+  ],
+  "Inter Milan": [
+   "Inter"
+  ],
+  "AC Milan": [
+   "Milan",
+   "Milan AC"
+  ],
+  "Napoli": [
+   "Naples"
+  ],
+  "Roma": [
+   "AS Rome",
+   "Rome"
+  ],
+  "Lazio": [
+   "Lazio Rome"
+  ],
+  "Torino": [
+   "Turin"
+  ],
+  "Atalanta": [
+   "Bergame"
+  ],
+  "Fiorentina": [
+   "Florence"
+  ],
+  "Bologna": [
+   "Bologne"
+  ],
+  "Genoa": [
+   "Gênes"
+  ],
+  "Parma": [
+   "Parme"
+  ],
+  "Venezia": [
+   "Venise"
+  ],
+  "Bayern Munich": [
+   "Bayern"
+  ],
+  "Borussia Dortmund": [
+   "BVB",
+   "Dortmund"
+  ],
+  "Bayer Leverkusen": [
+   "Leverkusen"
+  ],
+  "RB Leipzig": [
+   "Leipzig"
+  ],
+  "Eintracht Frankfurt": [
+   "Francfort"
+  ],
+  "FC Köln": [
+   "Cologne"
+  ],
+  "Köln": [
+   "Cologne"
+  ],
+  "1. FC Köln": [
+   "Cologne"
+  ],
+  "Borussia Mönchengladbach": [
+   "Gladbach"
+  ],
+  "Mainz": [
+   "Mayence"
+  ],
+  "Mainz 05": [
+   "Mayence"
+  ],
+  "Freiburg": [
+   "Fribourg"
+  ],
+  "Sporting CP": [
+   "Sporting",
+   "Sporting Lisbonne"
+  ],
+  "Benfica": [
+   "Benfica Lisbonne",
+   "SLB"
+  ],
+  "Porto": [
+   "FC Porto",
+   "FCP"
+  ],
+  "Ajax": [
+   "Ajax Amsterdam"
+  ],
+  "PSV Eindhoven": [
+   "PSV"
+  ],
+  "Club Brugge": [
+   "Bruges"
+  ],
+  "Anderlecht": [
+   "RSC Anderlecht"
+  ],
+  "Standard Liège": [
+   "Standard"
+  ],
+  "Galatasaray": [
+   "Gala"
+  ],
+  "Fenerbahçe": [
+   "Fener"
+  ],
+  "Beşiktaş": [
+   "Besiktas"
+  ],
+  "Olympiacos": [
+   "Olympiakos"
+  ],
+  "Inter Miami": [
+   "Miami",
+   "Inter Miami CF"
+  ],
+  "Al-Nassr": [
+   "Al Nassr"
+  ],
+  "Al-Hilal": [
+   "Al Hilal"
+  ],
+  "Al-Ittihad": [
+   "Al Ittihad"
+  ],
+  "England": [
+   "Angleterre"
+  ],
+  "Scotland": [
+   "Écosse"
+  ],
+  "Wales": [
+   "Pays de Galles",
+   "Galles"
+  ],
+  "Northern Ireland": [
+   "Irlande du Nord"
+  ],
+  "Ireland": [
+   "Irlande"
+  ],
+  "Republic of Ireland": [
+   "Irlande"
+  ],
+  "USA": [
+   "États-Unis",
+   "Etats Unis",
+   "United States"
+  ],
+  "United States": [
+   "États-Unis",
+   "USA"
+  ],
+  "Ivory Coast": [
+   "Côte d'Ivoire"
+  ],
+  "South Korea": [
+   "Corée du Sud"
+  ],
+  "DR Congo": [
+   "RD Congo",
+   "RDC"
+  ],
+  "Cape Verde": [
+   "Cap-Vert"
+  ],
+  "Netherlands": [
+   "Pays-Bas",
+   "Hollande"
+  ],
+  "Czech Republic": [
+   "Tchéquie",
+   "République tchèque"
+  ],
+  "Turkey": [
+   "Turquie"
+  ],
+  "Curaçao": [
+   "Curacao"
+  ]
+ }
 }
