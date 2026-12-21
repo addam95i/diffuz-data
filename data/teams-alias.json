@@ -155,22 +155,6 @@
    "St Etienne",
    "Sainté"
   ],
-  "St Etienne": [
-   "ASSE",
-   "Les Verts",
-   "Saint-Étienne",
-   "Sainté"
-  ],
-  "Saint-Etienne": [
-   "ASSE",
-   "Les Verts",
-   "St Etienne",
-   "Sainté"
-  ],
-  "Bordeaux": [
-   "FCGB",
-   "Girondins"
-  ],
   "Toulouse": [
    "TFC",
    "Téfécé"
@@ -193,10 +177,6 @@
   "Brest": [
    "SB29"
   ],
-  "Reims": [
-   "SDR",
-   "Stade de Reims"
-  ],
   "Red Star": [
    "Red Star FC"
   ],
@@ -210,9 +190,6 @@
    "City",
    "Man City",
    "MCFC"
-  ],
-  "Tottenham": [
-   "Spurs"
   ],
   "Tottenham Hotspur": [
    "Spurs",
@@ -339,22 +316,14 @@
   "Eintracht Frankfurt": [
    "Francfort"
   ],
-  "FC Köln": [
-   "Cologne"
-  ],
   "Köln": [
-   "Cologne"
-  ],
-  "1. FC Köln": [
-   "Cologne"
+   "Cologne",
+   "FC Cologne"
   ],
   "Borussia Mönchengladbach": [
    "Gladbach"
   ],
   "Mainz": [
-   "Mayence"
-  ],
-  "Mainz 05": [
    "Mayence"
   ],
   "Freiburg": [
@@ -428,17 +397,10 @@
   "Ireland": [
    "Irlande"
   ],
-  "Republic of Ireland": [
-   "Irlande"
-  ],
   "USA": [
    "États-Unis",
    "Etats Unis",
    "United States"
-  ],
-  "United States": [
-   "États-Unis",
-   "USA"
   ],
   "Ivory Coast": [
    "Côte d'Ivoire"
@@ -466,6 +428,87 @@
   ],
   "Curaçao": [
    "Curacao"
+  ],
+  "Guinea": [
+   "Guinée"
+  ],
+  "Guinea-Bissau": [
+   "Guinée-Bissau"
+  ],
+  "Equatorial Guinea": [
+   "Guinée équatoriale"
+  ],
+  "Comoros": [
+   "Comores"
+  ],
+  "Mauritania": [
+   "Mauritanie"
+  ],
+  "Mauritius": [
+   "Île Maurice",
+   "Maurice"
+  ],
+  "Ethiopia": [
+   "Éthiopie"
+  ],
+  "Uganda": [
+   "Ouganda"
+  ],
+  "Libya": [
+   "Libye"
+  ],
+  "Sudan": [
+   "Soudan"
+  ],
+  "South Sudan": [
+   "Soudan du Sud"
+  ],
+  "Zambia": [
+   "Zambie"
+  ],
+  "Gambia": [
+   "Gambie"
+  ],
+  "Central African Republic": [
+   "Centrafrique",
+   "République centrafricaine"
+  ],
+  "Congo": [
+   "Congo-Brazzaville"
+  ],
+  "Somalia": [
+   "Somalie"
+  ],
+  "Bosnia-Herzegovina": [
+   "Bosnie",
+   "Bosnie-Herzégovine"
+  ],
+  "Haiti": [
+   "Haïti"
+  ],
+  "Cambodia": [
+   "Cambodge"
+  ],
+  "North Korea": [
+   "Corée du Nord"
+  ],
+  "Faroe Islands": [
+   "Îles Féroé"
+  ],
+  "Kyrgyzstan": [
+   "Kirghizistan"
+  ],
+  "Trinidad and Tobago": [
+   "Trinité-et-Tobago"
+  ],
+  "Eritrea": [
+   "Érythrée"
+  ],
+  "Syria": [
+   "Syrie"
+  ],
+  "Lebanon": [
+   "Liban"
   ]
  }
 }
