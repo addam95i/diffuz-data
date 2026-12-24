@@ -1,6 +1,6 @@
 {
- "_info": "Boutique partenaire des fiches match (PlanetFoot via Awin). Pour chaque club : maillot de la saison (domicile, sinon extérieur, sinon 3e), sinon un autre article. Seulement les grands championnats (comps). Fichier fait à la main, à refaire en début de saison.",
- "updated": "2026-12-23",
+ "_info": "Boutique partenaire des fiches match (PlanetFoot via Awin). Pour chaque club : maillot de la saison (domicile, sinon extérieur, sinon 3e), sinon un autre article. Seulement les grands championnats (comps). Fichier fait à la main, à refaire en début de saison. « more » : 2e article du club, montré quand l'autre équipe n'a rien.",
+ "updated": "2026-12-24",
  "countries": [
   "FR"
  ],
@@ -25,7 +25,15 @@
    "type": "maillot",
    "label": "Maillot 2025/26",
    "url": "https://planetfoot.com/products/maillot-paris-saint-germain-fan-adulte-2025-26-bleu",
-   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-psg-fan-2025-26-bleu-adulte-planetfoot1.jpg?v=1758377994&width=300&format=jpg"
+   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-psg-fan-2025-26-bleu-adulte-planetfoot1.jpg?v=1758377994&width=300&format=jpg",
+   "more": [
+    {
+     "type": "merch",
+     "label": "Survêtement 2026",
+     "url": "https://planetfoot.com/products/survetement-paris-saint-germain-homme-2026-bleu-marine-p26066",
+     "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/survetement-paris-saint-germain-homme-2026-bleu-marine-p26066-1.jpg?width=300&format=jpg"
+    }
+   ]
   },
   "om": {
    "names": [
@@ -37,7 +45,15 @@
    "type": "maillot",
    "label": "Maillot domicile 2026/27",
    "url": "https://planetfoot.com/products/maillot-olympique-de-marseille-domicile-homme-2026-27-blanc-bleu-784252-01",
-   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-olympique-de-marseille-domicile-homme-2026-27-blanc-bleu-784252-01-2.webp?v=1788273007&width=300&format=jpg"
+   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-olympique-de-marseille-domicile-homme-2026-27-blanc-bleu-784252-01-2.webp?v=1788273007&width=300&format=jpg",
+   "more": [
+    {
+     "type": "maillot",
+     "label": "Maillot extérieur 2026/27",
+     "url": "https://planetfoot.com/products/maillot-olympique-de-marseille-exterieur-homme-2026-27-bleu-marine-784263-02",
+     "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-olympique-de-marseille-exterieur-homme-2026-27-bleu-marine-784263-02-2.webp?width=300&format=jpg"
+    }
+   ]
   },
   "ol": {
    "names": [
@@ -48,7 +64,15 @@
    "type": "maillot",
    "label": "Maillot domicile 2026/27",
    "url": "https://planetfoot.com/products/maillot-olympique-lyonnais-domicile-homme-2026-27-blanc-bleu-rouge-kx0705",
-   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-olympique-lyonnais-domicile-homme-2026-27-blanc-bleu-rouge-kx0705-1.avif?v=1789654816&width=300&format=jpg"
+   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-olympique-lyonnais-domicile-homme-2026-27-blanc-bleu-rouge-kx0705-1.avif?v=1789654816&width=300&format=jpg",
+   "more": [
+    {
+     "type": "maillot",
+     "label": "Maillot extérieur 2026/27",
+     "url": "https://planetfoot.com/products/maillot-olympique-lyonnais-exterieur-2026-2027-rouge-kc2316",
+     "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-football-olympique-lyonnais-exterieur-2026-2027-kc23161.avif?width=300&format=jpg"
+    }
+   ]
   },
   "monaco": {
    "names": [
@@ -58,7 +82,15 @@
    "type": "maillot",
    "label": "Maillot domicile 2026/27",
    "url": "https://planetfoot.com/products/maillot-as-monaco-domicile-homme-2026-27-rouge-blanc-p2gadx75b59",
-   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-as-monaco-domicile-homme-2026-27-rouge-blanc-p2gadx75b59-5.webp?v=1788452713&width=300&format=jpg"
+   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-as-monaco-domicile-homme-2026-27-rouge-blanc-p2gadx75b59-5.webp?v=1788452713&width=300&format=jpg",
+   "more": [
+    {
+     "type": "maillot",
+     "label": "Maillot d'avant-match 2026/27",
+     "url": "https://planetfoot.com/products/maillot-pre-match-exterieur-as-monaco-homme-2026-27-bordeaux-blanc-dore",
+     "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-pre-match-exterieur-as-monaco-homme-2026-27-bordeaux-blanc-dore-2.webp?width=300&format=jpg"
+    }
+   ]
   },
   "lens": {
    "names": [
@@ -69,7 +101,15 @@
    "type": "maillot",
    "label": "Maillot domicile 2026/27",
    "url": "https://planetfoot.com/products/maillot-rc-lens-domicile-homme-2026-27-jaune-rouge-kf2645",
-   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-rc-lens-domicile-homme-2026-27-jaune-rouge-kf2645-1.avif?v=1789648356&width=300&format=jpg"
+   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-rc-lens-domicile-homme-2026-27-jaune-rouge-kf2645-1.avif?v=1789648356&width=300&format=jpg",
+   "more": [
+    {
+     "type": "maillot",
+     "label": "Maillot d'entraînement 2026/27",
+     "url": "https://planetfoot.com/products/maillot-entrainement-rc-lens-homme-2026-27-noir",
+     "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-entrainement-rc-lens-homme-carbone-jaune-km1927-1.webp?width=300&format=jpg"
+    }
+   ]
   },
   "rennes": {
    "names": [
@@ -80,7 +120,15 @@
    "type": "maillot",
    "label": "Maillot domicile 2026/27",
    "url": "https://planetfoot.com/products/maillot-stade-rennais-domicile-homme-2026-27-rouge-noir-784305-01",
-   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-stade-rennais-domicile-homme-2026-27-rouge-noir-784305-01-1.avif?v=1788265671&width=300&format=jpg"
+   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-stade-rennais-domicile-homme-2026-27-rouge-noir-784305-01-1.avif?v=1788265671&width=300&format=jpg",
+   "more": [
+    {
+     "type": "maillot",
+     "label": "Maillot extérieur 2026/27",
+     "url": "https://planetfoot.com/products/maillot-exterieur-stade-rennais-homme-2026-27-blanc-noir-784310-02",
+     "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-exterieur-stade-rennais-homme-2026-27-blanc-noir-784310-02-1.avif?width=300&format=jpg"
+    }
+   ]
   },
   "toulouse": {
    "names": [
@@ -90,7 +138,15 @@
    "type": "maillot",
    "label": "Maillot domicile 2026/27",
    "url": "https://planetfoot.com/products/maillot-domicile-toulouse-fc-homme-2026-27-violet-blanc-fz9922-547",
-   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-domicile-toulouse-fc-homme-2026-27-violet-blanc-fz9922-547-1.jpg?v=1790191204&width=300&format=jpg"
+   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-domicile-toulouse-fc-homme-2026-27-violet-blanc-fz9922-547-1.jpg?v=1790191204&width=300&format=jpg",
+   "more": [
+    {
+     "type": "maillot",
+     "label": "Maillot extérieur 2026/27",
+     "url": "https://planetfoot.com/products/maillot-exterieur-toulouse-fc-homme-2026-27-blanc-rose-hv8173-100",
+     "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-exterieur-toulouse-fc-homme-2026-27-blanc-rose-hv8173-100-1.jpg?width=300&format=jpg"
+    }
+   ]
   },
   "arsenal": {
    "names": [
@@ -99,7 +155,15 @@
    "type": "maillot",
    "label": "Maillot extérieur 2026/27",
    "url": "https://planetfoot.com/products/maillot-arsenal-fc-exterieur-homme-2026-27-bleu-marine-jz3160",
-   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-arsenal-fc-exterieur-homme-2026-27-bleu-marine-jz3160-1.webp?v=1798024913&width=300&format=jpg"
+   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-arsenal-fc-exterieur-homme-2026-27-bleu-marine-jz3160-1.webp?v=1798024913&width=300&format=jpg",
+   "more": [
+    {
+     "type": "maillot",
+     "label": "3e maillot 2026/27",
+     "url": "https://planetfoot.com/products/maillot-arsenal-fc-third-homme-2026-27-jaune-kq6512",
+     "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-arsenal-fc-third-homme-2026-27-jaune-kq6512-1.webp?width=300&format=jpg"
+    }
+   ]
   },
   "liverpool": {
    "names": [
@@ -108,7 +172,15 @@
    "type": "maillot",
    "label": "Maillot domicile 2026/27",
    "url": "https://planetfoot.com/products/maillot-liverpool-fc-domicile-homme-2026-27-rouge-fonce-blanc-ka6852",
-   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-liverpool-fc-domicile-homme-2026-27-rouge-fonce-blanc-ka6852-1.avif?v=1789655695&width=300&format=jpg"
+   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-liverpool-fc-domicile-homme-2026-27-rouge-fonce-blanc-ka6852-1.avif?v=1789655695&width=300&format=jpg",
+   "more": [
+    {
+     "type": "maillot",
+     "label": "Maillot extérieur 2026/27",
+     "url": "https://planetfoot.com/products/maillot-exterieur-liverpool-fc-homme-2026-27-blanc-ka6860",
+     "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-exterieur-liverpool-fc-homme-2026-27-blanc-ka6860-1.avif?width=300&format=jpg"
+    }
+   ]
   },
   "man-city": {
    "names": [
@@ -118,7 +190,15 @@
    "type": "maillot",
    "label": "Maillot domicile 2026/27",
    "url": "https://planetfoot.com/products/maillot-manchester-city-domicile-homme-2026-27-bleu-ciel-784326-01",
-   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-manchester-city-domicile-homme-2026-27-bleu-ciel-784326-01-2.webp?v=1788268752&width=300&format=jpg"
+   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-manchester-city-domicile-homme-2026-27-bleu-ciel-784326-01-2.webp?v=1788268752&width=300&format=jpg",
+   "more": [
+    {
+     "type": "maillot",
+     "label": "Maillot extérieur 2026/27",
+     "url": "https://planetfoot.com/products/maillot-exterieur-manchester-city-homme-2026-27-noir-jaune-784339-03",
+     "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-exterieur-manchester-city-homme-2026-27-noir-jaune-784339-03-2.webp?width=300&format=jpg"
+    }
+   ]
   },
   "man-utd": {
    "names": [
@@ -129,7 +209,15 @@
    "type": "maillot",
    "label": "Maillot domicile 2026/27",
    "url": "https://planetfoot.com/products/maillot-manchester-united-domicile-26-27-homme-adidas-rouge",
-   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-manchester-united-domicile-26-27-homme-adidas-ka6871-1.webp?v=1784810457&width=300&format=jpg"
+   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-manchester-united-domicile-26-27-homme-adidas-ka6871-1.webp?v=1784810457&width=300&format=jpg",
+   "more": [
+    {
+     "type": "maillot",
+     "label": "Maillot extérieur 2026/27",
+     "url": "https://planetfoot.com/products/maillot-exterieur-manchester-united-homme-2026-27-bleu-ka6861",
+     "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-exterieur-manchester-united-homme-2026-27-bleu-ka6861-1.avif?width=300&format=jpg"
+    }
+   ]
   },
   "real-madrid": {
    "names": [
@@ -138,7 +226,15 @@
    "type": "maillot",
    "label": "Maillot domicile 2026/27",
    "url": "https://planetfoot.com/products/maillot-real-madrid-domicile-homme-2026-27-blanc-jz7206",
-   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-real-madrid-domicile-homme-2026-27-blanc3.webp?v=1786618583&width=300&format=jpg"
+   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-real-madrid-domicile-homme-2026-27-blanc3.webp?v=1786618583&width=300&format=jpg",
+   "more": [
+    {
+     "type": "maillot",
+     "label": "Maillot extérieur 2026/27",
+     "url": "https://planetfoot.com/products/maillot-exterieur-real-madrid-homme-2026-27-vert-jz7205",
+     "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-exterieur-real-madrid-homme-2026-27-vert-jz7205-1.avif?width=300&format=jpg"
+    }
+   ]
   },
   "barca": {
    "names": [
@@ -150,7 +246,15 @@
    "type": "maillot",
    "label": "Maillot domicile 2026/27",
    "url": "https://planetfoot.com/products/maillot-fc-barcelone-domicile-homme-2026-27-bleu-grenat",
-   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-fc-barcelone-domicile-homme-2026-27-bleu-grenat-bd16g-10.jpg?v=1787579697&width=300&format=jpg"
+   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-fc-barcelone-domicile-homme-2026-27-bleu-grenat-bd16g-10.jpg?v=1787579697&width=300&format=jpg",
+   "more": [
+    {
+     "type": "merch",
+     "label": "Veste coupe-vent 2026",
+     "url": "https://planetfoot.com/products/veste-windrunner-fc-barcelona-homme-2026-noir-blaugrana-ro5002impb",
+     "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/veste-windrunner-fc-barcelona-homme-2026-noir-blaugrana-ro5002impb-6.jpg?width=300&format=jpg"
+    }
+   ]
   },
   "valence": {
    "names": [
@@ -170,7 +274,15 @@
    "type": "maillot",
    "label": "Maillot domicile 2026/27",
    "url": "https://planetfoot.com/products/maillot-juventus-domicile-homme-2026-27-blanc-noir",
-   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-juventus-domicile-homme-2026-27-blanc-noir-kc2285-2.webp?v=1785169612&width=300&format=jpg"
+   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-juventus-domicile-homme-2026-27-blanc-noir-kc2285-2.webp?v=1785169612&width=300&format=jpg",
+   "more": [
+    {
+     "type": "maillot",
+     "label": "Maillot extérieur 2026/27",
+     "url": "https://planetfoot.com/products/maillot-exterieur-juventus-homme-2026-27-rose-noir-kr4647",
+     "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-exterieur-juventus-homme-2026-27-rose-noir-kr4647-1.avif?width=300&format=jpg"
+    }
+   ]
   },
   "milan": {
    "names": [
@@ -180,7 +292,15 @@
    "type": "maillot",
    "label": "Maillot domicile 2026/27",
    "url": "https://planetfoot.com/products/maillot-ac-milan-domicile-homme-2026-27-rouge-noir-784121-01",
-   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-ac-milan-domicile-homme-2026-27-rouge-noir-784121-01-1.avif?v=1788266808&width=300&format=jpg"
+   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-ac-milan-domicile-homme-2026-27-rouge-noir-784121-01-1.avif?v=1788266808&width=300&format=jpg",
+   "more": [
+    {
+     "type": "maillot",
+     "label": "Maillot extérieur 2026/27",
+     "url": "https://planetfoot.com/products/maillot-ac-milan-exterieur-homme-2026-27-blanc-dore-784130-02",
+     "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-ac-milan-exterieur-homme-2026-27-blanc-dore-784130-02-1.webp?width=300&format=jpg"
+    }
+   ]
   },
   "roma": {
    "names": [
@@ -190,7 +310,15 @@
    "type": "maillot",
    "label": "Maillot domicile 2026/27",
    "url": "https://planetfoot.com/products/maillot-as-roma-domicile-homme-2026-27-bordeaux-kw4631",
-   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-as-roma-domicile-homme-2026-27-bordeaux-kw4631-1.webp?v=1798026994&width=300&format=jpg"
+   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-as-roma-domicile-homme-2026-27-bordeaux-kw4631-1.webp?v=1798026994&width=300&format=jpg",
+   "more": [
+    {
+     "type": "maillot",
+     "label": "Maillot extérieur 2026/27",
+     "url": "https://planetfoot.com/products/maillot-as-roma-exterieur-homme-2026-27-blanc-casse-kv2833",
+     "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-as-roma-exterieur-homme-2026-27-blanc-casse-kv2833-1.webp?width=300&format=jpg"
+    }
+   ]
   },
   "como": {
    "names": [
@@ -200,7 +328,15 @@
    "type": "maillot",
    "label": "Maillot domicile 2026/27",
    "url": "https://planetfoot.com/products/maillot-domicile-como-1907-homme-2026-27-bleu-roi-kh1328",
-   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-domicile-como-1907-homme-2026-27-bleu-roi-kh1328-15.jpg?v=1792070983&width=300&format=jpg"
+   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-domicile-como-1907-homme-2026-27-bleu-roi-kh1328-15.jpg?v=1792070983&width=300&format=jpg",
+   "more": [
+    {
+     "type": "maillot",
+     "label": "Maillot extérieur 2026/27",
+     "url": "https://planetfoot.com/products/maillot-exterieur-como-1907-homme-2026-27-blanc-bleu-marine-ka4999",
+     "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-exterieur-como-1907-homme-2026-27-blanc-bleu-marine-ka4999-15.jpg?width=300&format=jpg"
+    }
+   ]
   },
   "bayern": {
    "names": [
@@ -212,7 +348,15 @@
    "type": "maillot",
    "label": "Maillot domicile 2026/27",
    "url": "https://planetfoot.com/products/maillot-fc-bayern-munich-domicile-homme-2026-27-rouge-blanc-kq6513",
-   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-fc-bayern-munich-domicile-homme-2026-27-rouge-blanc-kq6513-1.avif?v=1789648700&width=300&format=jpg"
+   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-fc-bayern-munich-domicile-homme-2026-27-rouge-blanc-kq6513-1.avif?v=1789648700&width=300&format=jpg",
+   "more": [
+    {
+     "type": "maillot",
+     "label": "3e maillot 2026/27",
+     "url": "https://planetfoot.com/products/maillot-third-fc-bayern-homme-2026-27-violet-rose-kq6515",
+     "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-third-fc-bayern-homme-2026-27-violet-rose-kq6515-1.avif?width=300&format=jpg"
+    }
+   ]
   },
   "dortmund": {
    "names": [
@@ -222,7 +366,15 @@
    "type": "maillot",
    "label": "Maillot domicile 2026/27",
    "url": "https://planetfoot.com/products/maillot-borussia-dortmund-domicile-homme-2026-27-jaune-noir-784088-01",
-   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-borussia-dortmund-domicile-homme-2026-27-jaune-noir-784088-01-3.webp?v=1788268655&width=300&format=jpg"
+   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-borussia-dortmund-domicile-homme-2026-27-jaune-noir-784088-01-3.webp?v=1788268655&width=300&format=jpg",
+   "more": [
+    {
+     "type": "maillot",
+     "label": "Maillot extérieur 2026/27",
+     "url": "https://planetfoot.com/products/maillot-exterieur-borussia-dortmund-homme-2026-27-noir-gris-fonce-784099-18",
+     "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-exterieur-borussia-dortmund-homme-2026-27-noir-gris-fonce-784099-18-6.webp?width=300&format=jpg"
+    }
+   ]
   },
   "leipzig": {
    "names": [
@@ -232,7 +384,15 @@
    "type": "maillot",
    "label": "Maillot domicile 2026/27",
    "url": "https://planetfoot.com/products/maillot-rb-leipzig-domicile-2026-27-homme-blanc-rouge-drycell",
-   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-football-rb-leipzig-domicile-homme-blanc-rouge-784042-2026-272.webp?v=1778855121&width=300&format=jpg"
+   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-football-rb-leipzig-domicile-homme-blanc-rouge-784042-2026-272.webp?v=1778855121&width=300&format=jpg",
+   "more": [
+    {
+     "type": "maillot",
+     "label": "Maillot extérieur 2026/27",
+     "url": "https://planetfoot.com/products/maillot-exterieur-rb-leipzig-homme-2026-27-rouge-bleu-784049-02",
+     "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-exterieur-rb-leipzig-homme-2026-27-rouge-bleu-784049-02-2.webp?width=300&format=jpg"
+    }
+   ]
   },
   "francfort": {
    "names": [
@@ -243,7 +403,15 @@
    "type": "maillot",
    "label": "Maillot extérieur 2026/27",
    "url": "https://planetfoot.com/products/maillot-eintracht-francfort-exterieur-homme-2026-27-blanc-kb1998",
-   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-eintracht-francfort-exterieur-homme-2026-27-blanc-kb1998-1.webp?v=1798026631&width=300&format=jpg"
+   "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/maillot-eintracht-francfort-exterieur-homme-2026-27-blanc-kb1998-1.webp?v=1798026631&width=300&format=jpg",
+   "more": [
+    {
+     "type": "maillot",
+     "label": "Maillot d'entraînement 2025/26",
+     "url": "https://planetfoot.com/products/maillot-eintracht-frankfurt-training-tiro-25-homme-2025-26-noir",
+     "img": "https://cdn.shopify.com/s/files/1/0568/5012/0886/files/training-top-players-25-eintracht-frankfurt-adulte-adidas-planetfoot1.jpg?width=300&format=jpg"
+    }
+   ]
   }
  }
 }
